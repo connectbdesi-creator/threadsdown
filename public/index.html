@@ -33,15 +33,37 @@
   <meta name="twitter:image:alt" content="Threads Download — free Threads video and image downloader.">
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <!-- Warm up the analytics connection so the deferred load is instant -->
+  <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+  <link rel="dns-prefetch" href="https://www.google-analytics.com">
+
   <link rel="stylesheet" href="/css/style.css?v=5">
 
-  <!-- Google Analytics (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TMW93N2TWM"></script>
+  <!-- Google Analytics (gtag.js) — deferred to first interaction / idle to cut main-thread blocking -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-TMW93N2TWM');
+    (function () {
+      var loaded = false;
+      function loadGA() {
+        if (loaded) return; loaded = true;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-TMW93N2TWM';
+        document.head.appendChild(s);
+      }
+      ['scroll', 'keydown', 'mousemove', 'touchstart', 'click'].forEach(function (e) {
+        window.addEventListener(e, loadGA, { once: true, passive: true });
+      });
+      // Fallback so sessions with no interaction are still counted
+      window.addEventListener('load', function () { setTimeout(loadGA, 3000); });
+    })();
   </script>
 
   <!-- Google AdSense (replace ca-pub-XXXXXXXXXXXXXXXX after approval) -->

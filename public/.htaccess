@@ -1,0 +1,40 @@
+# ── Compression ───────────────────────────────────────────────────────────
+# LiteSpeed/Apache: compress text responses. CSS/JS are already brotli'd by the
+# server, but HTML and other text types are added here so nothing ships raw.
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml \
+    application/javascript application/json application/xml \
+    image/svg+xml application/manifest+json
+</IfModule>
+
+# ── Cache policy ──────────────────────────────────────────────────────────
+# Versioned assets (CSS/JS carry ?v=N busting on the tags) and images/icons/
+# fonts get a long, immutable cache. HTML stays short so deploys go live fast.
+<IfModule mod_headers.c>
+  # Fingerprinted / rarely-changing static assets — 1 year, immutable
+  <FilesMatch "\.(css|js|svg|png|jpg|jpeg|gif|webp|ico|woff2?|ttf)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  # Web manifest — 1 week
+  <FilesMatch "\.(webmanifest|json)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+
+  # HTML — short, must revalidate so content updates appear quickly
+  <FilesMatch "\.html$">
+    Header set Cache-Control "public, max-age=300, must-revalidate"
+  </FilesMatch>
+</IfModule>
+
+# Fallback Expires headers for hosts without mod_headers
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType image/x-icon "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType text/html "access plus 5 minutes"
+</IfModule>
