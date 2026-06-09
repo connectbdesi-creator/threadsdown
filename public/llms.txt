@@ -1,0 +1,38 @@
+# Threads Download
+
+> Threads Download (threadsdownloads.com) is a free web tool for saving public Threads posts — videos, single images, and multi-image carousels — directly to your device. No signup, no app install, and no watermark added. It works in any modern browser on iPhone, Android, and desktop.
+
+## How it works
+
+1. Copy the link of a public Threads post (three-dot menu → Copy Link, or the browser address bar).
+2. Paste the URL into the downloader on the homepage and click "Get Media".
+3. Download the MP4 (video), the image, or "Download All as ZIP" (carousel).
+
+Threads Download only works with **public** posts. Private or age-restricted posts are not supported because they require login. Files are streamed directly from Meta's CDN — the service stores no downloads, accounts, or post URLs.
+
+## Key facts
+
+- Price: free (ad-supported).
+- Supported media: videos (MP4, original quality), single images, and carousels (bundled as a ZIP).
+- Supported URLs: threads.net, threads.com, and short /t/ share links.
+- Platforms: any modern browser, including iOS Safari and Android Chrome.
+- Privacy: no account required, no downloads stored, no watermark added.
+- Not affiliated with Threads or Meta Platforms, Inc.
+
+## Pages
+
+- [Home / Downloader](https://threadsdownloads.com/): Paste a Threads URL and download the media.
+- [About](https://threadsdownloads.com/about.html): What the tool is and who it's for.
+- [Contact](https://threadsdownloads.com/contact.html): Report a bug, request a feature, or send a takedown request.
+- [Privacy Policy](https://threadsdownloads.com/privacy.html): What is logged, cookies, and user rights.
+- [Terms of Use](https://threadsdownloads.com/terms.html): Personal, non-commercial use only.
+- [Disclaimer](https://threadsdownloads.com/disclaimer.html): No affiliation with Meta; use at your own risk.
+- [DMCA / Copyright](https://threadsdownloads.com/dmca.html): How to file a takedown or counter-notice.
+
+## FAQ
+
+- How do I download a Threads video? Copy the post link, paste it on the homepage, click "Get Media", then "Download MP4".
+- Can I download a whole carousel? Yes — carousels are detected automatically and can be downloaded together as a ZIP.
+- Is it free? Yes, completely free. No account, no app, no watermark.
+- Does it work on iPhone and Android? Yes, in any modern mobile browser. On iOS, ZIPs open in the Files app.
+- Can I download private posts? No. Only public posts are supported.
