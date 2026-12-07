@@ -1,7 +1,7 @@
 'use strict';
 
 module.exports = {
-  path: '/threads-carousel-downloader.html',
+  path: '/threads-carousel-downloader',
   lang: 'en',
   title: 'Threads Carousel Downloader — Save All Photos & Videos as ZIP | Threads Download',
   ogTitle: 'Threads Carousel Downloader — Threads Download',

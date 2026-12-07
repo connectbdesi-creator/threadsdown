@@ -13,10 +13,10 @@ module.exports = {
 <h2>Where to go next</h2>
 <ul>
   <li><a href="/">Threads video downloader</a> (homepage)</li>
-  <li><a href="/threads-photo-downloader.html">Threads photo downloader</a></li>
-  <li><a href="/threads-carousel-downloader.html">Threads carousel downloader</a></li>
-  <li><a href="/threads-video-not-downloading.html">Threads video not downloading?</a></li>
-  <li><a href="/contact.html">Contact us</a></li>
+  <li><a href="/threads-photo-downloader">Threads photo downloader</a></li>
+  <li><a href="/threads-carousel-downloader">Threads carousel downloader</a></li>
+  <li><a href="/threads-video-not-downloading">Threads video not downloading?</a></li>
+  <li><a href="/contact">Contact us</a></li>
 </ul>
 `
 };

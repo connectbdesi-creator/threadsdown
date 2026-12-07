@@ -1057,3 +1057,7 @@ main { padding-top: 12px; }
 /* .prose padding was overriding .container's side padding, so text touched
    the screen edge on phones. Keep the container gutters. */
 .container.prose { padding-left: 20px; padding-right: 20px; }
+
+/* Bookmarklet button */
+.prose a.bookmarklet { display: inline-block; padding: 4px 12px; border-radius: 999px; background: #111; color: #fff; text-decoration: none; font-weight: 600; font-size: 14px; cursor: grab; }
+.section-tight > .container.prose { padding-bottom: 8px; }

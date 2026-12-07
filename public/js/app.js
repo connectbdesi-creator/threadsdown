@@ -38,7 +38,68 @@
       'Download All as ZIP': 'Unduh Semua (ZIP)', 'items': 'item',
       'Preparing your download…': 'Menyiapkan unduhan…', 'Creating ZIP file…': 'Membuat file ZIP…',
       'Download failed.': 'Unduhan gagal.'
+    },
+    es: {
+      'Please paste a Threads post URL.': 'Pega el enlace de una publicación de Threads.',
+      'Please enter a valid Threads post URL (e.g. threads.com/@user/post/...).': 'Introduce un enlace válido de Threads (p. ej. threads.com/@usuario/post/...).',
+      "Couldn't reach the server. Please try again.": 'No se pudo conectar con el servidor. Inténtalo de nuevo.',
+      'Video': 'Video', 'Image': 'Imagen', 'Items': 'elementos',
+      'Download MP4': 'Descargar MP4', 'Download Image': 'Descargar imagen', 'Download': 'Descargar',
+      'Download All as ZIP': 'Descargar todo (ZIP)', 'items': 'elementos',
+      'Preparing your download…': 'Preparando tu descarga…', 'Creating ZIP file…': 'Creando el archivo ZIP…',
+      'Download failed.': 'La descarga falló.'
+    },
+    pt: {
+      'Please paste a Threads post URL.': 'Cole o link de um post do Threads.',
+      'Please enter a valid Threads post URL (e.g. threads.com/@user/post/...).': 'Digite um link válido do Threads (ex.: threads.com/@usuario/post/...).',
+      "Couldn't reach the server. Please try again.": 'Não foi possível conectar ao servidor. Tente de novo.',
+      'Video': 'Vídeo', 'Image': 'Imagem', 'Items': 'itens',
+      'Download MP4': 'Baixar MP4', 'Download Image': 'Baixar imagem', 'Download': 'Baixar',
+      'Download All as ZIP': 'Baixar tudo (ZIP)', 'items': 'itens',
+      'Preparing your download…': 'Preparando seu download…', 'Creating ZIP file…': 'Criando o arquivo ZIP…',
+      'Download failed.': 'O download falhou.'
+    },
+    vi: {
+      'Please paste a Threads post URL.': 'Vui lòng dán link bài đăng Threads.',
+      'Please enter a valid Threads post URL (e.g. threads.com/@user/post/...).': 'Vui lòng nhập link Threads hợp lệ (ví dụ threads.com/@user/post/...).',
+      "Couldn't reach the server. Please try again.": 'Không kết nối được máy chủ. Vui lòng thử lại.',
+      'Video': 'Video', 'Image': 'Ảnh', 'Items': 'mục',
+      'Download MP4': 'Tải MP4', 'Download Image': 'Tải ảnh', 'Download': 'Tải',
+      'Download All as ZIP': 'Tải tất cả (ZIP)', 'items': 'mục',
+      'Preparing your download…': 'Đang chuẩn bị file…', 'Creating ZIP file…': 'Đang tạo file ZIP…',
+      'Download failed.': 'Tải về thất bại.'
+    },
+    ja: {
+      'Please paste a Threads post URL.': 'Threadsの投稿リンクを貼り付けてください。',
+      'Please enter a valid Threads post URL (e.g. threads.com/@user/post/...).': '正しいThreadsの投稿リンクを入力してください（例: threads.com/@user/post/...）。',
+      "Couldn't reach the server. Please try again.": 'サーバーに接続できませんでした。もう一度お試しください。',
+      'Video': '動画', 'Image': '画像', 'Items': '件',
+      'Download MP4': 'MP4をダウンロード', 'Download Image': '画像をダウンロード', 'Download': 'ダウンロード',
+      'Download All as ZIP': 'すべてZIPでダウンロード', 'items': '件',
+      'Preparing your download…': 'ダウンロードを準備中…', 'Creating ZIP file…': 'ZIPファイルを作成中…',
+      'Download failed.': 'ダウンロードに失敗しました。'
+    },
+    ko: {
+      'Please paste a Threads post URL.': '스레드 게시물 링크를 붙여넣어 주세요.',
+      'Please enter a valid Threads post URL (e.g. threads.com/@user/post/...).': '올바른 스레드 게시물 링크를 입력해 주세요 (예: threads.com/@user/post/...).',
+      "Couldn't reach the server. Please try again.": '서버에 연결할 수 없습니다. 다시 시도해 주세요.',
+      'Video': '동영상', 'Image': '이미지', 'Items': '개',
+      'Download MP4': 'MP4 다운로드', 'Download Image': '이미지 다운로드', 'Download': '다운로드',
+      'Download All as ZIP': '전체 ZIP 다운로드', 'items': '개',
+      'Preparing your download…': '다운로드 준비 중…', 'Creating ZIP file…': 'ZIP 파일 만드는 중…',
+      'Download failed.': '다운로드에 실패했습니다.'
+    },
+    zh: {
+      'Please paste a Threads post URL.': '請貼上 Threads 貼文連結。',
+      'Please enter a valid Threads post URL (e.g. threads.com/@user/post/...).': '請輸入有效的 Threads 貼文連結（例如 threads.com/@user/post/...）。',
+      "Couldn't reach the server. Please try again.": '無法連線到伺服器，請再試一次。',
+      'Video': '影片', 'Image': '圖片', 'Items': '項',
+      'Download MP4': '下載 MP4', 'Download Image': '下載圖片', 'Download': '下載',
+      'Download All as ZIP': '全部下載 (ZIP)', 'items': '項',
+      'Preparing your download…': '正在準備下載…', 'Creating ZIP file…': '正在建立 ZIP 檔…',
+      'Download failed.': '下載失敗。'
     }
+
   };
   function t(en) {
     const table = STRINGS[LANG];
@@ -150,6 +211,17 @@
   }
 
   form.addEventListener('submit', handleSubmit);
+
+  // Bookmarklet / share links: /?url=<threads post> fills the box and loads it.
+  try {
+    const shared = new URLSearchParams(window.location.search).get('url');
+    if (shared && isValidThreadsUrl(shared)) {
+      urlInput.value = shared;
+      history.replaceState(null, '', window.location.pathname + window.location.hash);
+      if (form.requestSubmit) form.requestSubmit();
+      else form.dispatchEvent(new Event('submit', { cancelable: true }));
+    }
+  } catch {}
   // Pressing Enter inside the input also triggers submit, since it's a real form.
 
   // ── Render based on media type ───────────────────────────────────────

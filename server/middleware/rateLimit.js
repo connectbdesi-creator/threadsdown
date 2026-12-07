@@ -9,9 +9,19 @@ const tooMany = (req, res) => {
   });
 };
 
+// Behind Cloudflare, req.ip is a Cloudflare edge address shared by many
+// visitors, so limits would hit everyone at once. Cloudflare sends the real
+// visitor address in CF-Connecting-IP; use it when present.
+const clientKey = (req) => {
+  const cf = req.headers['cf-connecting-ip'];
+  if (typeof cf === 'string' && cf.length > 0 && cf.length <= 45) return cf;
+  return req.ip;
+};
+
 const baseOpts = {
   standardHeaders: true,
   legacyHeaders: false,
+  keyGenerator: clientKey,
   handler: tooMany
 };
 

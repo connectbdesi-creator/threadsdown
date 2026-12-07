@@ -69,22 +69,32 @@ app.use((req, res, next) => {
   next();
 });
 
-// Canonical paths: pages live at /name.html. Send /name and /index.html to
-// the canonical URL so Google never sees two addresses for one page.
+// Clean URLs: pages are served at /name (no .html). Old /name.html and
+// /index.html addresses 301 to the clean URL so links and rankings carry over.
 app.use((req, res, next) => {
   if (req.method !== 'GET' && req.method !== 'HEAD') return next();
   if (req.path.startsWith('/api/')) return next();
   const qs = req.originalUrl.slice(req.path.length);
+
   if (/(^|\/)index\.html$/.test(req.path)) {
     return res.redirect(301, req.path.replace(/index\.html$/, '') + qs);
   }
-  if (!path.extname(req.path) && !req.path.endsWith('/')) {
-    const candidate = path.join(PUBLIC_DIR, req.path + '.html');
-    if (candidate.startsWith(PUBLIC_DIR) && fs.existsSync(candidate)) {
-      return res.redirect(301, req.path + '.html' + qs);
+  if (req.path === '/404.html') return res.status(404).sendFile(path.join(PUBLIC_DIR, '404.html'));
+  if (req.path.endsWith('.html')) {
+    const file = path.join(PUBLIC_DIR, req.path);
+    if (file.startsWith(PUBLIC_DIR + path.sep) && fs.existsSync(file)) {
+      return res.redirect(301, req.path.slice(0, -5) + qs);
+    }
+    return next();
+  }
+  if (!path.extname(req.path) && !req.path.endsWith('/') && req.path !== '/404') {
+    const file = path.join(PUBLIC_DIR, req.path + '.html');
+    if (file.startsWith(PUBLIC_DIR + path.sep) && fs.existsSync(file)) {
+      res.setHeader('Cache-Control', 'public, max-age=300, must-revalidate');
+      return res.sendFile(file);
     }
     const dirIndex = path.join(PUBLIC_DIR, req.path, 'index.html');
-    if (dirIndex.startsWith(PUBLIC_DIR) && fs.existsSync(dirIndex)) {
+    if (dirIndex.startsWith(PUBLIC_DIR + path.sep) && fs.existsSync(dirIndex)) {
       return res.redirect(301, req.path + '/' + qs);
     }
   }

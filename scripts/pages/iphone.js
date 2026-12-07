@@ -1,7 +1,7 @@
 'use strict';
 
 module.exports = {
-  path: '/download-threads-video-iphone.html',
+  path: '/download-threads-video-iphone',
   lang: 'en',
   title: 'How to Download Threads Videos on iPhone (Save to Photos) | Threads Download',
   ogTitle: 'How to Download Threads Videos on iPhone',
@@ -33,9 +33,9 @@ module.exports = {
   <li><strong>Nothing happens when I tap Download:</strong> you may be in the Threads in-app browser. Open the page in Safari itself, then try again.</li>
   <li><strong>The video opens and plays instead of downloading:</strong> press and hold the video and tap <strong>Download Linked File</strong>, or use Share &gt; <strong>Save to Files</strong>.</li>
   <li><strong>"Save Video" is missing:</strong> the file may still be downloading. Wait until the progress circle in the address bar finishes.</li>
-  <li>More fixes in the <a href="/threads-video-not-downloading.html">Threads download troubleshooting guide</a>.</li>
+  <li>More fixes in the <a href="/threads-video-not-downloading">Threads download troubleshooting guide</a>.</li>
 </ul>
-<p>Need these steps on Android? See <a href="/download-threads-video-android.html">downloading Threads videos on Android</a>.</p>
+<p>Need these steps on Android? See <a href="/download-threads-video-android">downloading Threads videos on Android</a>.</p>
 `,
   faq: [
     ['Do I need an app to download Threads videos on iPhone?', 'No. Safari is enough. Threads Download works in the browser, so there is nothing to install.'],

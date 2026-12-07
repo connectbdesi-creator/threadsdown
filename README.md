@@ -40,13 +40,15 @@ threadsave/
 
 ## Editing the guide and language pages
 
-The guides (`/threads-photo-downloader.html` and others), the Hindi (`/hi/`) and Indonesian (`/id/`) pages and the 404 page are generated from `scripts/pages/*.js`. Edit the page definition, then run:
+The guides (`/threads-photo-downloader` and others), the Hindi (`/hi/`) and Indonesian (`/id/`) pages and the 404 page are generated from `scripts/pages/*.js`. Edit the page definition, then run:
 
 ```bash
 node scripts/build-pages.js
 ```
 
-Commit the regenerated files in `public/`. The server itself still has no build step. When you add a page, also add it to `public/sitemap.xml` and `public/llms.txt`.
+Commit the regenerated files in `public/`. The server itself still has no build step. The script also rewrites `public/sitemap.xml`; add hand-written pages to `STATIC_PAGES` in the script, new languages to `scripts/languages.js`, and new pages to `public/llms.txt`.
+
+URLs are clean (no `.html`): `/about` serves `public/about.html`, and `/about.html` 301-redirects to `/about` (see `server/index.js`).
 
 ## Local development
 

@@ -50,22 +50,87 @@ const UI = {
     notAffiliated: 'Tidak berafiliasi dengan Threads atau Meta Platforms, Inc.', personal: 'Hanya untuk penggunaan pribadi.',
     product: 'Produk', company: 'Perusahaan', legal: 'Legal', guides: 'Panduan', languages: 'Bahasa',
     moreTools: 'Alat Lain', downloader: 'Pengunduh', breadcrumbHome: 'Threads Download'
+  },
+  es: {
+    home: 'Inicio', about: 'Acerca de', contact: 'Contacto', faq: 'Preguntas', download: 'Descargar',
+    placeholder: 'Pega aquí el enlace de la publicación de Threads...', getMedia: 'Obtener', fetching: 'Buscando la publicación…',
+    hd: 'Calidad HD', types: 'Videos y carruseles', mobile: 'Funciona en el móvil',
+    preparing: 'Preparando tu descarga…', faqTitle: 'Preguntas frecuentes',
+    related: 'Más guías (en inglés)', updated: 'Última actualización',
+    footerTag: 'La forma más rápida de guardar videos, fotos y carruseles de cualquier publicación pública de Threads.',
+    notAffiliated: 'Sin relación con Threads ni Meta Platforms, Inc.', personal: 'Solo para uso personal.',
+    product: 'Producto', company: 'Empresa', legal: 'Legal', guides: 'Guías', languages: 'Idiomas',
+    moreTools: 'Más herramientas', downloader: 'Descargador', breadcrumbHome: 'Threads Download'
+  },
+  pt: {
+    home: 'Início', about: 'Sobre', contact: 'Contato', faq: 'Perguntas', download: 'Baixar',
+    placeholder: 'Cole aqui o link do post do Threads...', getMedia: 'Buscar', fetching: 'Buscando o post…',
+    hd: 'Qualidade HD', types: 'Vídeos e carrosséis', mobile: 'Funciona no celular',
+    preparing: 'Preparando seu download…', faqTitle: 'Perguntas frequentes',
+    related: 'Mais guias (em inglês)', updated: 'Última atualização',
+    footerTag: 'O jeito mais rápido de salvar vídeos, fotos e carrosséis de qualquer post público do Threads.',
+    notAffiliated: 'Sem vínculo com o Threads ou a Meta Platforms, Inc.', personal: 'Apenas para uso pessoal.',
+    product: 'Produto', company: 'Empresa', legal: 'Legal', guides: 'Guias', languages: 'Idiomas',
+    moreTools: 'Mais ferramentas', downloader: 'Downloader', breadcrumbHome: 'Threads Download'
+  },
+  vi: {
+    home: 'Trang chủ', about: 'Giới thiệu', contact: 'Liên hệ', faq: 'Hỏi đáp', download: 'Tải về',
+    placeholder: 'Dán link bài đăng Threads vào đây...', getMedia: 'Lấy media', fetching: 'Đang lấy bài đăng…',
+    hd: 'Chất lượng HD', types: 'Video và carousel', mobile: 'Dùng được trên điện thoại',
+    preparing: 'Đang chuẩn bị file…', faqTitle: 'Câu hỏi thường gặp',
+    related: 'Hướng dẫn khác (tiếng Anh)', updated: 'Cập nhật lần cuối',
+    footerTag: 'Cách nhanh nhất để lưu video, ảnh và carousel từ bài đăng Threads công khai.',
+    notAffiliated: 'Không liên kết với Threads hay Meta Platforms, Inc.', personal: 'Chỉ dành cho mục đích cá nhân.',
+    product: 'Sản phẩm', company: 'Công ty', legal: 'Pháp lý', guides: 'Hướng dẫn', languages: 'Ngôn ngữ',
+    moreTools: 'Công cụ khác', downloader: 'Trình tải', breadcrumbHome: 'Threads Download'
+  },
+  ja: {
+    home: 'ホーム', about: '運営について', contact: 'お問い合わせ', faq: 'よくある質問', download: 'ダウンロード',
+    placeholder: 'Threadsの投稿リンクを貼り付け...', getMedia: '取得', fetching: '投稿を取得中…',
+    hd: 'HD画質', types: '動画とカルーセル', mobile: 'スマホ対応',
+    preparing: 'ダウンロードを準備中…', faqTitle: 'よくある質問',
+    related: 'その他のガイド（英語）', updated: '最終更新',
+    footerTag: '公開されているThreads投稿の動画・画像・カルーセルをいちばん速く保存する方法。',
+    notAffiliated: 'Threads および Meta Platforms, Inc. とは無関係です。', personal: '個人利用に限ります。',
+    product: 'サービス', company: '運営', legal: '規約', guides: 'ガイド', languages: '言語',
+    moreTools: 'その他のツール', downloader: 'ダウンローダー', breadcrumbHome: 'Threads Download'
+  },
+  ko: {
+    home: '홈', about: '소개', contact: '문의', faq: '자주 묻는 질문', download: '다운로드',
+    placeholder: '스레드 게시물 링크를 붙여넣으세요...', getMedia: '가져오기', fetching: '게시물을 가져오는 중…',
+    hd: 'HD 화질', types: '동영상과 캐러셀', mobile: '모바일 지원',
+    preparing: '다운로드 준비 중…', faqTitle: '자주 묻는 질문',
+    related: '다른 가이드 (영어)', updated: '마지막 업데이트',
+    footerTag: '공개된 스레드 게시물의 동영상, 사진, 캐러셀을 가장 빠르게 저장하는 방법.',
+    notAffiliated: 'Threads 및 Meta Platforms, Inc.와 관련이 없습니다.', personal: '개인적인 용도로만 사용하세요.',
+    product: '서비스', company: '회사', legal: '약관', guides: '가이드', languages: '언어',
+    moreTools: '다른 도구', downloader: '다운로더', breadcrumbHome: 'Threads Download'
+  },
+  'zh-TW': {
+    home: '首頁', about: '關於我們', contact: '聯絡我們', faq: '常見問題', download: '下載',
+    placeholder: '在此貼上 Threads 貼文連結...', getMedia: '取得', fetching: '正在取得貼文…',
+    hd: 'HD 畫質', types: '影片與輪播', mobile: '支援手機',
+    preparing: '正在準備下載…', faqTitle: '常見問題',
+    related: '更多教學（英文）', updated: '最後更新',
+    footerTag: '最快速的方式，儲存任何公開 Threads 貼文的影片、圖片與輪播內容。',
+    notAffiliated: '與 Threads 及 Meta Platforms, Inc. 無關。', personal: '僅限個人使用。',
+    product: '產品', company: '公司', legal: '法律', guides: '教學', languages: '語言',
+    moreTools: '更多工具', downloader: '下載器', breadcrumbHome: 'Threads Download'
   }
+
 };
 
 const GUIDE_LINKS = [
-  ['/threads-photo-downloader.html', 'Threads photo downloader'],
-  ['/threads-carousel-downloader.html', 'Threads carousel downloader'],
-  ['/download-threads-video-iphone.html', 'Download Threads videos on iPhone'],
-  ['/download-threads-video-android.html', 'Download Threads videos on Android'],
-  ['/threads-video-not-downloading.html', 'Threads video not downloading?']
+  ['/threads-photo-downloader', 'Threads photo downloader'],
+  ['/threads-carousel-downloader', 'Threads carousel downloader'],
+  ['/download-threads-video-iphone', 'Download Threads videos on iPhone'],
+  ['/download-threads-video-android', 'Download Threads videos on Android'],
+  ['/threads-video-not-downloading', 'Threads video not downloading?']
 ];
 
-const LANG_LINKS = [
-  ['/', 'English', 'en'],
-  ['/hi/', 'हिन्दी', 'hi'],
-  ['/id/', 'Bahasa Indonesia', 'id']
-];
+const { LANGS } = require('./languages');
+const LANG_LINKS = LANGS.map(([lang, href, label]) => [href, label, lang]);
+const homeFor = (lang) => (LANGS.find(([l]) => l === lang) || [null, '/'])[1];
 
 function esc(s) {
   return String(s)
@@ -84,7 +149,7 @@ function head(page) {
   const alternates = (page.alternates || [])
     .map(([lang, href]) => `  <link rel="alternate" hreflang="${lang}" href="${SITE + href}">`)
     .join('\n');
-  const ogLocale = { en: 'en_US', hi: 'hi_IN', id: 'id_ID' }[page.lang];
+  const ogLocale = { en: 'en_US', hi: 'hi_IN', id: 'id_ID', es: 'es_ES', pt: 'pt_BR', vi: 'vi_VN', ja: 'ja_JP', ko: 'ko_KR', 'zh-TW': 'zh_TW' }[page.lang];
 
   const schemas = [];
   schemas.push({
@@ -180,7 +245,7 @@ ${page.robots ? '' : `  <link rel="canonical" href="${url}">\n`}${alternates}
   <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
   <link rel="dns-prefetch" href="https://www.google-analytics.com">
 
-  <link rel="stylesheet" href="/css/style.css?v=6">
+  <link rel="stylesheet" href="/css/style.css?v=8">
 
   <!-- Google Analytics (gtag.js) — deferred to first interaction / idle -->
   <script>
@@ -210,7 +275,7 @@ ${schemas.map(jsonLd).join('\n\n')}
 
 function nav(page) {
   const t = UI[page.lang];
-  const home = page.lang === 'en' ? '/' : `/${page.lang}/`;
+  const home = homeFor(page.lang);
   return `<body>
 
   <header class="site-nav">
@@ -225,8 +290,8 @@ function nav(page) {
 
       <ul class="nav-links">
         <li><a href="${home}">${t.home}</a></li>
-        <li><a href="/about.html">${t.about}</a></li>
-        <li><a href="/contact.html">${t.contact}</a></li>
+        <li><a href="/about">${t.about}</a></li>
+        <li><a href="/contact">${t.contact}</a></li>
         <li><a href="#faq">${t.faq}</a></li>
         <li><a href="https://pingrab.click/" target="_blank" rel="noopener noreferrer">Pinterest</a></li>
       </ul>
@@ -235,8 +300,8 @@ function nav(page) {
 
       <div class="nav-drawer">
         <a href="${home}">${t.home}</a>
-        <a href="/about.html">${t.about}</a>
-        <a href="/contact.html">${t.contact}</a>
+        <a href="/about">${t.about}</a>
+        <a href="/contact">${t.contact}</a>
         <a href="#faq">${t.faq}</a>
         <a href="https://pingrab.click/" target="_blank" rel="noopener noreferrer">Pinterest Downloader</a>
         <a href="#downloader" class="drawer-cta">${t.download}</a>
@@ -357,7 +422,7 @@ ${links}
 
 function footer(page) {
   const t = UI[page.lang];
-  const home = page.lang === 'en' ? '/' : `/${page.lang}/`;
+  const home = homeFor(page.lang);
   const guides = GUIDE_LINKS.map(([href, label]) => `            <li><a href="${href}">${esc(label)}</a></li>`).join('\n');
   const langs = LANG_LINKS.map(([href, label, lang]) => `            <li><a href="${href}" hreflang="${lang}" lang="${lang}">${label}</a></li>`).join('\n');
   return `  </main>
@@ -378,17 +443,17 @@ ${guides}
         <div class="footer-col">
           <h4>${t.company}</h4>
           <ul>
-            <li><a href="/about.html">${t.about}</a></li>
-            <li><a href="/contact.html">${t.contact}</a></li>
+            <li><a href="/about">${t.about}</a></li>
+            <li><a href="/contact">${t.contact}</a></li>
           </ul>
         </div>
         <div class="footer-col">
           <h4>${t.legal}</h4>
           <ul>
-            <li><a href="/privacy.html">Privacy Policy</a></li>
-            <li><a href="/terms.html">Terms of Use</a></li>
-            <li><a href="/disclaimer.html">Disclaimer</a></li>
-            <li><a href="/dmca.html">DMCA</a></li>
+            <li><a href="/privacy">Privacy Policy</a></li>
+            <li><a href="/terms">Terms of Use</a></li>
+            <li><a href="/disclaimer">Disclaimer</a></li>
+            <li><a href="/dmca">DMCA</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -405,7 +470,7 @@ ${langs}
     </div>
   </footer>
 
-  <script src="/js/app.js?v=4" defer></script>
+  <script src="/js/app.js?v=5" defer></script>
 </body>
 </html>
 `;
@@ -429,6 +494,38 @@ ${page.body.trim().split('\n').map((l) => '        ' + l).join('\n')}
   ].join('\n');
 }
 
+// Hand-written pages that are not generated here, with the date their content last changed.
+const STATIC_PAGES = [
+  ['/about', '2026-12-07'],
+  ['/contact', '2026-06-09'],
+  ['/privacy', '2026-06-09'],
+  ['/terms', '2026-06-09'],
+  ['/disclaimer', '2026-06-09'],
+  ['/dmca', '2026-06-09']
+];
+
+function writeSitemap(pages) {
+  const { ALTERNATES } = require('./languages');
+  const alt = ALTERNATES.map(([lang, href]) => `    <xhtml:link rel="alternate" hreflang="${lang}" href="${SITE + href}"/>`).join('\n');
+  const langPaths = new Set(ALTERNATES.map(([, href]) => href));
+  const entries = [];
+  // English homepage is hand-written; language homepages and guides are generated.
+  entries.push(['/', '2026-12-07']);
+  for (const p of pages) {
+    if (p.robots) continue; // 404 and other noindex pages
+    entries.push([p.path, p.updated || p.published || FIRST_PUBLISHED]);
+  }
+  entries.push(...STATIC_PAGES);
+  const xml = entries
+    .map(([loc, mod]) => `  <url>\n    <loc>${SITE + loc}</loc>\n    <lastmod>${mod}</lastmod>\n${langPaths.has(loc) ? alt + '\n' : ''}  </url>`)
+    .join('\n');
+  fs.writeFileSync(
+    path.join(PUBLIC_DIR, 'sitemap.xml'),
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n        xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${xml}\n</urlset>\n`
+  );
+  console.log('wrote public/sitemap.xml (' + entries.length + ' URLs)');
+}
+
 function build() {
   const dir = path.join(__dirname, 'pages');
   const pages = fs
@@ -437,8 +534,13 @@ function build() {
     .sort()
     .map((f) => require(path.join(dir, f)));
 
+  writeSitemap(pages);
+
   for (const page of pages) {
-    const rel = page.path.endsWith('/') ? page.path + 'index.html' : page.path;
+    // Clean URLs: /name is written to public/name.html, /dir/ to public/dir/index.html.
+    const rel = page.path.endsWith('/')
+      ? page.path + 'index.html'
+      : page.path.endsWith('.html') ? page.path : page.path + '.html';
     const out = path.join(PUBLIC_DIR, rel);
     fs.mkdirSync(path.dirname(out), { recursive: true });
     fs.writeFileSync(out, render(page));
