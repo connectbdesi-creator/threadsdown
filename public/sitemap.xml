@@ -1,45 +1,72 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://threadsdownloads.com/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-    <lastmod>2026-06-09</lastmod>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://threadsdownloads.com/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://threadsdownloads.com/hi/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://threadsdownloads.com/id/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://threadsdownloads.com/"/>
+  </url>
+  <url>
+    <loc>https://threadsdownloads.com/hi/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://threadsdownloads.com/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://threadsdownloads.com/hi/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://threadsdownloads.com/id/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://threadsdownloads.com/"/>
+  </url>
+  <url>
+    <loc>https://threadsdownloads.com/id/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://threadsdownloads.com/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://threadsdownloads.com/hi/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://threadsdownloads.com/id/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://threadsdownloads.com/"/>
+  </url>
+  <url>
+    <loc>https://threadsdownloads.com/threads-photo-downloader.html</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://threadsdownloads.com/threads-carousel-downloader.html</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://threadsdownloads.com/download-threads-video-iphone.html</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://threadsdownloads.com/download-threads-video-android.html</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://threadsdownloads.com/threads-video-not-downloading.html</loc>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://threadsdownloads.com/about.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-06-09</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://threadsdownloads.com/contact.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
     <lastmod>2026-06-09</lastmod>
   </url>
   <url>
     <loc>https://threadsdownloads.com/privacy.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.4</priority>
     <lastmod>2026-06-09</lastmod>
   </url>
   <url>
     <loc>https://threadsdownloads.com/terms.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.4</priority>
     <lastmod>2026-06-09</lastmod>
   </url>
   <url>
     <loc>https://threadsdownloads.com/disclaimer.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
     <lastmod>2026-06-09</lastmod>
   </url>
   <url>
     <loc>https://threadsdownloads.com/dmca.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
     <lastmod>2026-06-09</lastmod>
   </url>
 </urlset>

@@ -1,6 +1,6 @@
 # Threads Download
 
-A free, fast, ad-supported Threads downloader. Paste a public Threads post URL, get the video, image, or carousel. No signup, no app, no watermark.
+A free, fast Threads downloader. Paste a public Threads post URL, get the video, image, or carousel. No signup, no app, no watermark.
 
 - **Stack:** Node.js 20 + Express, vanilla HTML/CSS/JS, Cheerio for HTML parsing, Archiver for ZIPs.
 - **No build step.** No React. No database. No FFmpeg.
@@ -37,6 +37,16 @@ threadsave/
 ```
 
 ---
+
+## Editing the guide and language pages
+
+The guides (`/threads-photo-downloader.html` and others), the Hindi (`/hi/`) and Indonesian (`/id/`) pages and the 404 page are generated from `scripts/pages/*.js`. Edit the page definition, then run:
+
+```bash
+node scripts/build-pages.js
+```
+
+Commit the regenerated files in `public/`. The server itself still has no build step. When you add a page, also add it to `public/sitemap.xml` and `public/llms.txt`.
 
 ## Local development
 

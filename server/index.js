@@ -2,6 +2,7 @@
 
 require('dotenv').config();
 
+const fs = require('fs');
 const path = require('path');
 const express = require('express');
 const helmet = require('helmet');
@@ -59,13 +60,43 @@ app.use(morgan(process.env.NODE_ENV === 'production' ? 'combined' : 'dev'));
 app.use(express.json({ limit: '10kb' }));
 app.use(express.urlencoded({ extended: false, limit: '10kb' }));
 
+// Canonical host: send www.threadsdownloads.com to the bare domain.
+app.use((req, res, next) => {
+  const host = req.headers.host || '';
+  if (host.startsWith('www.')) {
+    return res.redirect(301, `https://${host.slice(4)}${req.originalUrl}`);
+  }
+  next();
+});
+
+// Canonical paths: pages live at /name.html. Send /name and /index.html to
+// the canonical URL so Google never sees two addresses for one page.
+app.use((req, res, next) => {
+  if (req.method !== 'GET' && req.method !== 'HEAD') return next();
+  if (req.path.startsWith('/api/')) return next();
+  const qs = req.originalUrl.slice(req.path.length);
+  if (/(^|\/)index\.html$/.test(req.path)) {
+    return res.redirect(301, req.path.replace(/index\.html$/, '') + qs);
+  }
+  if (!path.extname(req.path) && !req.path.endsWith('/')) {
+    const candidate = path.join(PUBLIC_DIR, req.path + '.html');
+    if (candidate.startsWith(PUBLIC_DIR) && fs.existsSync(candidate)) {
+      return res.redirect(301, req.path + '.html' + qs);
+    }
+    const dirIndex = path.join(PUBLIC_DIR, req.path, 'index.html');
+    if (dirIndex.startsWith(PUBLIC_DIR) && fs.existsSync(dirIndex)) {
+      return res.redirect(301, req.path + '/' + qs);
+    }
+  }
+  next();
+});
+
 // API routes
 app.use('/api', downloadRoutes);
 
 // Static files (serve robots.txt, sitemap.xml, css, js, images, index.html)
 app.use(
   express.static(PUBLIC_DIR, {
-    extensions: ['html'],
     setHeaders: (res, filePath) => {
       // CSS/JS get a 1-day cache (long enough to be CDN-friendly, short enough
       // that hard-refresh recovers from a bad deploy). Versioned ?v=N query
@@ -88,7 +119,7 @@ app.use((req, res, next) => {
       .status(404)
       .json({ success: false, error: 'Endpoint not found.' });
   }
-  res.status(404).sendFile(path.join(PUBLIC_DIR, 'index.html'));
+  res.status(404).sendFile(path.join(PUBLIC_DIR, '404.html'));
 });
 
 // Centralised error handler

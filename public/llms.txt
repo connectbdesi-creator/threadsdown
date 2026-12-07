@@ -12,8 +12,8 @@ Threads Download only works with **public** posts. Private or age-restricted pos
 
 ## Key facts
 
-- Price: free (ad-supported).
-- Supported media: videos (MP4, original quality), single images, and carousels (bundled as a ZIP).
+- Price: free. No paid tiers, no gated downloads.
+- Supported media: videos (MP4 with audio, original quality), single images, and carousels (each item singly, or up to 20 items as a ZIP).
 - Supported URLs: threads.net, threads.com, and short /t/ share links.
 - Platforms: any modern browser, including iOS Safari and Android Chrome.
 - Privacy: no account required, no downloads stored, no watermark added.
@@ -22,6 +22,12 @@ Threads Download only works with **public** posts. Private or age-restricted pos
 ## Pages
 
 - [Home / Downloader](https://threadsdownloads.com/): Paste a Threads URL and download the media.
+- [Threads photo downloader](https://threadsdownloads.com/threads-photo-downloader.html): Save full-size images from public posts.
+- [Threads carousel downloader](https://threadsdownloads.com/threads-carousel-downloader.html): Every photo and video in a multi-item post, singly or as a ZIP (up to 20 items).
+- [Download Threads videos on iPhone](https://threadsdownloads.com/download-threads-video-iphone.html): Safari steps and saving to Photos.
+- [Download Threads videos on Android](https://threadsdownloads.com/download-threads-video-android.html): Chrome steps and finding the file.
+- [Threads video not downloading](https://threadsdownloads.com/threads-video-not-downloading.html): Every error message and its fix.
+- [हिन्दी (Hindi)](https://threadsdownloads.com/hi/) and [Bahasa Indonesia](https://threadsdownloads.com/id/): The downloader in Hindi and Indonesian.
 - [About](https://threadsdownloads.com/about.html): What the tool is and who it's for.
 - [Contact](https://threadsdownloads.com/contact.html): Report a bug, request a feature, or send a takedown request.
 - [Privacy Policy](https://threadsdownloads.com/privacy.html): What is logged, cookies, and user rights.
@@ -36,3 +42,6 @@ Threads Download only works with **public** posts. Private or age-restricted pos
 - Is it free? Yes, completely free. No account, no app, no watermark.
 - Does it work on iPhone and Android? Yes, in any modern mobile browser. On iOS, ZIPs open in the Files app.
 - Can I download private posts? No. Only public posts are supported.
+- Do downloaded videos keep the sound? Yes, if the original has audio. The original MP4 is passed through without re-encoding.
+- Why won't a post download? Usually it is private or deleted, the link is a profile link rather than a post link, or the media link expired. See the troubleshooting page.
+- Limits: 15 post lookups per minute and 10 file downloads per 10 minutes per IP address.

@@ -223,7 +223,10 @@ router.get('/download-zip', zipLimiter, async (req, res, next) => {
       }
 
       const ct = upstream.headers['content-type'] || '';
-      const ext = extensionForType('image', ct);
+      // Carousels can mix photos and videos: pick the extension from the real
+      // content type so videos are not saved as .jpg.
+      const kind = /^video\//i.test(ct) ? 'video' : 'image';
+      const ext = extensionForType(kind, ct);
       const declared = parseInt(upstream.headers['content-length'], 10) || 0;
 
       if (declared && declared > MAX_FILE_BYTES) {

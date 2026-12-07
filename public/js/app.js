@@ -16,6 +16,35 @@
   const postTextEl = document.getElementById('postText');
   const actionsEl = document.getElementById('downloadActions');
 
+  // ── UI strings for the /hi/ and /id/ pages (server errors stay English) ──
+  const LANG = (document.documentElement.lang || 'en').slice(0, 2);
+  const STRINGS = {
+    hi: {
+      'Please paste a Threads post URL.': 'कृपया Threads पोस्ट का लिंक पेस्ट करें।',
+      'Please enter a valid Threads post URL (e.g. threads.com/@user/post/...).': 'कृपया सही Threads पोस्ट लिंक डालें (जैसे threads.com/@user/post/...)।',
+      "Couldn't reach the server. Please try again.": 'सर्वर से कनेक्ट नहीं हो पाया। कृपया दोबारा कोशिश करें।',
+      'Video': 'वीडियो', 'Image': 'फ़ोटो', 'Items': 'आइटम',
+      'Download MP4': 'MP4 डाउनलोड करें', 'Download Image': 'फ़ोटो डाउनलोड करें', 'Download': 'डाउनलोड',
+      'Download All as ZIP': 'सब ZIP में डाउनलोड करें', 'items': 'आइटम',
+      'Preparing your download…': 'आपका डाउनलोड तैयार हो रहा है…', 'Creating ZIP file…': 'ZIP फ़ाइल बन रही है…',
+      'Download failed.': 'डाउनलोड नहीं हो पाया।'
+    },
+    id: {
+      'Please paste a Threads post URL.': 'Silakan tempel URL postingan Threads.',
+      'Please enter a valid Threads post URL (e.g. threads.com/@user/post/...).': 'Masukkan URL postingan Threads yang valid (contoh: threads.com/@user/post/...).',
+      "Couldn't reach the server. Please try again.": 'Tidak dapat terhubung ke server. Silakan coba lagi.',
+      'Video': 'Video', 'Image': 'Foto', 'Items': 'Item',
+      'Download MP4': 'Unduh MP4', 'Download Image': 'Unduh Foto', 'Download': 'Unduh',
+      'Download All as ZIP': 'Unduh Semua (ZIP)', 'items': 'item',
+      'Preparing your download…': 'Menyiapkan unduhan…', 'Creating ZIP file…': 'Membuat file ZIP…',
+      'Download failed.': 'Unduhan gagal.'
+    }
+  };
+  function t(en) {
+    const table = STRINGS[LANG];
+    return (table && table[en]) || en;
+  }
+
   let errorTimer = null;
   let progressTimer = null;
 
@@ -80,11 +109,11 @@
     const url = urlInput.value.trim();
 
     if (!url) {
-      showError('Please paste a Threads post URL.');
+      showError(t('Please paste a Threads post URL.'));
       return;
     }
     if (!isValidThreadsUrl(url)) {
-      showError('Please enter a valid Threads post URL (e.g. threads.net/@user/post/...).');
+      showError(t('Please enter a valid Threads post URL (e.g. threads.com/@user/post/...).'));
       return;
     }
 
@@ -113,7 +142,7 @@
       showError(
         err && err.message
           ? `Couldn't reach the server: ${err.message}`
-          : "Couldn't reach the server. Please try again."
+          : t("Couldn't reach the server. Please try again.")
       );
     } finally {
       showLoader(false);
@@ -141,15 +170,15 @@
     }
 
     if (data.type === 'video') {
-      badgeEl.textContent = 'Video';
+      badgeEl.textContent = t('Video');
       badgeEl.className = 'media-badge badge-video';
       actionsEl.innerHTML = renderVideoActions(data.media[0], data.author);
     } else if (data.type === 'image') {
-      badgeEl.textContent = 'Image';
+      badgeEl.textContent = t('Image');
       badgeEl.className = 'media-badge badge-image';
       actionsEl.innerHTML = renderSingleImageActions(data.media[0], data.author);
     } else if (data.type === 'carousel') {
-      badgeEl.textContent = data.media.length + ' Items';
+      badgeEl.textContent = data.media.length + ' ' + t('Items');
       badgeEl.className = 'media-badge badge-carousel';
       actionsEl.innerHTML = renderCarouselActions(data);
     } else {
@@ -174,7 +203,7 @@
         data-url="${encodeURIComponent(media.url)}"
         data-type="video"
         data-filename="${escapeHtml(fname)}">
-        Download MP4
+        ${t('Download MP4')}
       </button>`;
   }
 
@@ -186,7 +215,7 @@
         data-url="${encodeURIComponent(media.url)}"
         data-type="image"
         data-filename="${escapeHtml(fname)}">
-        Download Image
+        ${t('Download Image')}
       </button>`;
   }
 
@@ -208,7 +237,7 @@
               data-url="${encodeURIComponent(m.url)}"
               data-type="${isVideo ? 'video' : 'image'}"
               data-filename="${escapeHtml(fname)}">
-              Download
+              ${t('Download')}
             </button>
           </div>`;
       })
@@ -220,7 +249,7 @@
         data-action="download-zip"
         data-urls="${urlList}"
         data-author="${escapeHtml(author)}">
-        Download All as ZIP (${data.media.length} items)
+        ${t('Download All as ZIP')} (${data.media.length} ${t('items')})
       </button>`;
   }
 
@@ -236,7 +265,7 @@
         triggerDownload(
           `/api/download?${params.toString()}`,
           btn.dataset.filename || 'threadsave',
-          'Preparing your download…'
+          t('Preparing your download…')
         );
       });
     });
@@ -251,7 +280,7 @@
         triggerDownload(
           `/api/download-zip?${params.toString()}`,
           `${zipBtn.dataset.author || 'threadsave'}-carousel.zip`,
-          'Creating ZIP file…'
+          t('Creating ZIP file…')
         );
       });
     }
@@ -265,7 +294,7 @@
   // (rate limit, expired CDN URL, etc.) so we can surface the actual error to
   // the user instead of silently triggering a useless download.
   async function triggerDownload(url, suggestedName, msg) {
-    showProgress(msg || 'Preparing your download…');
+    showProgress(msg || t('Preparing your download…'));
     try {
       const probe = await fetch(url, { method: 'GET', headers: { Range: 'bytes=0-0' } });
 
@@ -282,7 +311,7 @@
 
       const ct = (probe.headers.get('content-type') || '').toLowerCase();
       if (ct.includes('application/json')) {
-        let errMsg = 'Download failed.';
+        let errMsg = t('Download failed.');
         try {
           const data = await probe.json();
           if (data && data.error) errMsg = data.error;

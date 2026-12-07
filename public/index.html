@@ -10,10 +10,13 @@
 
   <title>Threads Video & Image Downloader — Save Any Threads Post | Threads Download</title>
   <meta name="description" content="Download videos, photos, and carousels from any Threads post. Free Threads downloader — no signup, no app. Works on iPhone, Android, and desktop.">
-  <meta name="keywords" content="threads video downloader, download threads video, threads image downloader, save threads post, threads downloader, threads video saver, threads carousel downloader">
-  <meta name="robots" content="index, follow">
+    <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#fafafa">
   <link rel="canonical" href="https://threadsdownloads.com/">
+  <link rel="alternate" hreflang="en" href="https://threadsdownloads.com/">
+  <link rel="alternate" hreflang="hi" href="https://threadsdownloads.com/hi/">
+  <link rel="alternate" hreflang="id" href="https://threadsdownloads.com/id/">
+  <link rel="alternate" hreflang="x-default" href="https://threadsdownloads.com/">
 
   <meta property="og:title" content="Threads Video & Image Downloader — Threads Download">
   <meta property="og:description" content="Save any Threads video, image, or carousel to your device. Free, instant, no account needed.">
@@ -41,7 +44,7 @@
   <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
   <link rel="dns-prefetch" href="https://www.google-analytics.com">
 
-  <link rel="stylesheet" href="/css/style.css?v=5">
+  <link rel="stylesheet" href="/css/style.css?v=6">
 
   <!-- Google Analytics (gtag.js) — deferred to first interaction / idle to cut main-thread blocking -->
   <script>
@@ -80,6 +83,8 @@
     "url": "https://threadsdownloads.com/",
     "applicationCategory": "MultimediaApplication",
     "operatingSystem": "Any",
+    "inLanguage": "en",
+    "featureList": ["Download Threads videos as MP4", "Download Threads photos", "Download Threads carousels as ZIP", "Works on iPhone, Android and desktop", "No signup, no watermark"],
     "browserRequirements": "Requires a modern web browser. No installation needed.",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
     "description": "Free Threads video and image downloader. Save any Threads post — videos, photos, and carousels — instantly.",
@@ -94,29 +99,107 @@
     "@type": "Organization",
     "name": "Threads Download",
     "url": "https://threadsdownloads.com/",
-    "logo": "https://threadsdownloads.com/og-image.png",
+    "logo": "https://threadsdownloads.com/icon-512.png",
     "description": "Free, fast Threads downloader for saving public Threads videos, images, and carousels — no signup, no watermark.",
     "contactPoint": { "@type": "ContactPoint", "contactType": "customer support", "url": "https://threadsdownloads.com/contact.html" }
   }
   </script>
 
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      { "@type": "Question", "name": "How do I download a Threads video?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Open the Threads post, tap the three-dot menu, and copy the link. Paste the link into Threads Download and click Get Media, then Download MP4." } },
-      { "@type": "Question", "name": "Can I download multiple images from a Threads carousel?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Threads Download detects carousel posts automatically and shows a Download All as ZIP button that bundles all images into a single ZIP file." } },
-      { "@type": "Question", "name": "Is Threads Download free?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Yes, Threads Download is completely free. No account, no app, and no watermark on downloaded files." } },
-      { "@type": "Question", "name": "Does Threads Download work on iPhone and Android?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Threads Download works in any modern mobile browser including Safari on iPhone and Chrome on Android." } },
-      { "@type": "Question", "name": "Can I download private or age-restricted Threads posts?",
-        "acceptedAnswer": { "@type": "Answer", "text": "No. Threads Download only works with public posts. Private or restricted posts are not accessible without logging in." } }
-    ]
-  }
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I download a Threads video?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Open the Threads post, tap the three-dot menu, and choose Copy Link. Paste the link into Threads Download, click Get Media, then click Download MP4. The video saves to your device in the original quality Threads serves."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I download multiple images from a Threads carousel?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Threads Download detects carousel posts automatically. You can save each item one by one, or click Download All as ZIP to get every photo and video in one file."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Threads Download free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Threads Download is free, with no account, no app, and no watermark on downloaded files. If ads are added later to cover server costs, downloads will stay free and ungated."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Threads Download work on iPhone and Android?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. It works in any modern mobile browser, including Safari on iPhone and Chrome on Android. Nothing to install."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I save a Threads video to my iPhone camera roll?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Download the video in Safari, tap the download arrow in the address bar, open the file, then tap Share and choose Save Video. It then appears in the Photos app."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is my Threads video not downloading?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The most common reasons are a private or deleted post, a profile link instead of a post link, or a preview left open too long so the media link expired. Click Get Media again, or see the troubleshooting guide."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do downloaded Threads videos keep the sound?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, if the original video has sound. Threads Download passes along the same MP4 file Threads serves, including its audio track, without re-encoding."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the creator know if I download their Threads post?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Threads does not notify anyone when a public post is saved with an outside tool. Please still respect the creator and ask before reposting their work."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it legal to download Threads videos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Saving a public post for personal viewing is generally accepted, but the content still belongs to its creator. Re-uploading it or using it commercially needs the creator's permission. This is not legal advice."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I download private or age-restricted Threads posts?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Threads Download only works with public posts. Private or restricted posts need a login, and we never ask you to log in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a download limit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "To stop abuse, each IP address can fetch 15 posts per minute and download 10 files per 10 minutes. Normal personal use never hits these limits."
+      }
+    }
+  ]
+}
   </script>
 </head>
 <body>
@@ -160,7 +243,7 @@
       <div class="container">
         <span class="hero-eyebrow">
           <span class="dot" aria-hidden="true"></span>
-          Free • No signup • Unlimited downloads
+          Free • No signup • No watermark
         </span>
 
         <h1>Download <span class="gradient">Threads</span> videos<br>&amp; images in seconds</h1>
@@ -298,7 +381,7 @@
           <article class="feature-card">
             <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg></span>
             <h3>Fast &amp; lightweight</h3>
-            <p>Average extraction in under 3 seconds. No heavy frontend, no cookies, no tracking pixels chasing you around.</p>
+            <p>Most posts load in a few seconds. A light page with nothing to install and no account to create.</p>
           </article>
           <article class="feature-card">
             <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg></span>
@@ -317,7 +400,7 @@
         <h2>How to copy a Threads post link</h2>
         <p>
           On the Threads mobile app, open the post, tap the three-dot icon at the top right of the post,
-          and choose <em>Copy Link</em>. On desktop, open the post on threads.net and copy the URL from your
+          and choose <em>Copy Link</em>. On desktop, open the post on threads.com (formerly threads.net) and copy the URL from your
           browser's address bar. Both formats work with Threads Download — including <code>threads.net</code>,
           <code>threads.com</code>, and short <code>/t/</code> share links.
         </p>
@@ -339,6 +422,21 @@
       </div>
     </section>
 
+    <!-- ───────────────────── Guides ───────────────────── -->
+    <section class="section section-tight" id="guides">
+      <div class="container container-prose prose">
+        <h2>Threads download guides</h2>
+        <ul>
+          <li><a href="/threads-photo-downloader.html">Threads photo downloader</a>: save full-size images from any public post.</li>
+          <li><a href="/threads-carousel-downloader.html">Threads carousel downloader</a>: every photo and video in a multi-item post, as one ZIP.</li>
+          <li><a href="/download-threads-video-iphone.html">How to download Threads videos on iPhone</a>: Safari steps and saving to Photos.</li>
+          <li><a href="/download-threads-video-android.html">How to download Threads videos on Android</a>: Chrome steps and finding the file.</li>
+          <li><a href="/threads-video-not-downloading.html">Threads video not downloading?</a> Fixes for every common error.</li>
+        </ul>
+        <p>Also available in <a href="/hi/" hreflang="hi" lang="hi">हिन्दी</a> and <a href="/id/" hreflang="id" lang="id">Bahasa Indonesia</a>.</p>
+      </div>
+    </section>
+
     <!-- ───────────────────── FAQ ───────────────────── -->
     <section class="section" id="faq">
       <div class="container">
@@ -351,27 +449,47 @@
         <div class="faq faq-list">
           <details>
             <summary>How do I download a Threads video?</summary>
-            <p>Open the Threads post, tap the three-dot menu, and copy the link. Paste the link into Threads Download and click Get Media, then Download MP4.</p>
+            <p>Open the Threads post, tap the three-dot menu, and choose Copy Link. Paste the link into Threads Download, click Get Media, then click Download MP4. The video saves to your device in the original quality Threads serves.</p>
           </details>
           <details>
             <summary>Can I download multiple images from a Threads carousel?</summary>
-            <p>Yes. Threads Download detects carousel posts automatically and shows a Download All as ZIP button that bundles all images into a single ZIP file.</p>
+            <p>Yes. Threads Download detects carousel posts automatically. You can save each item one by one, or click Download All as ZIP to get every photo and video in one file.</p>
           </details>
           <details>
             <summary>Is Threads Download free?</summary>
-            <p>Yes. Threads Download is completely free. No account, no app, and no watermark on downloaded files. We're supported by non-intrusive ads on this page.</p>
+            <p>Yes. Threads Download is free, with no account, no app, and no watermark on downloaded files. If ads are added later to cover server costs, downloads will stay free and ungated.</p>
           </details>
           <details>
             <summary>Does Threads Download work on iPhone and Android?</summary>
-            <p>Yes. Threads Download works in any modern mobile browser including Safari on iPhone and Chrome on Android. On iOS, ZIP files open in the Files app where you can save them locally.</p>
+            <p>Yes. It works in any modern mobile browser, including Safari on iPhone and Chrome on Android. Nothing to install.</p>
+          </details>
+          <details>
+            <summary>How do I save a Threads video to my iPhone camera roll?</summary>
+            <p>Download the video in Safari, tap the download arrow in the address bar, open the file, then tap Share and choose Save Video. It then appears in the Photos app.</p>
+          </details>
+          <details>
+            <summary>Why is my Threads video not downloading?</summary>
+            <p>The most common reasons are a private or deleted post, a profile link instead of a post link, or a preview left open too long so the media link expired. Click Get Media again, or see the troubleshooting guide.</p>
+          </details>
+          <details>
+            <summary>Do downloaded Threads videos keep the sound?</summary>
+            <p>Yes, if the original video has sound. Threads Download passes along the same MP4 file Threads serves, including its audio track, without re-encoding.</p>
+          </details>
+          <details>
+            <summary>Does the creator know if I download their Threads post?</summary>
+            <p>No. Threads does not notify anyone when a public post is saved with an outside tool. Please still respect the creator and ask before reposting their work.</p>
+          </details>
+          <details>
+            <summary>Is it legal to download Threads videos?</summary>
+            <p>Saving a public post for personal viewing is generally accepted, but the content still belongs to its creator. Re-uploading it or using it commercially needs the creator&#x27;s permission. This is not legal advice.</p>
           </details>
           <details>
             <summary>Can I download private or age-restricted Threads posts?</summary>
-            <p>No. Threads Download only works with public posts. Private or restricted posts are not accessible without logging in, and we don't ever ask you to log in.</p>
+            <p>No. Threads Download only works with public posts. Private or restricted posts need a login, and we never ask you to log in.</p>
           </details>
           <details>
             <summary>Is there a download limit?</summary>
-            <p>For abuse protection we cap each IP at 15 metadata fetches per minute and 10 file downloads per 10 minutes. Normal personal use will never hit these limits.</p>
+            <p>To stop abuse, each IP address can fetch 15 posts per minute and download 10 files per 10 minutes. Normal personal use never hits these limits.</p>
           </details>
         </div>
       </div>
@@ -402,11 +520,14 @@
           <p>The fastest way to save any public Threads post — videos, images, and carousels — to your device.</p>
         </div>
         <div class="footer-col">
-          <h4>Product</h4>
+          <h4>Guides</h4>
           <ul>
-            <li><a href="/">Downloader</a></li>
-            <li><a href="/#how">How it works</a></li>
-            <li><a href="/#faq">FAQ</a></li>
+            <li><a href="/">Threads video downloader</a></li>
+            <li><a href="/threads-photo-downloader.html">Threads photo downloader</a></li>
+            <li><a href="/threads-carousel-downloader.html">Threads carousel downloader</a></li>
+            <li><a href="/download-threads-video-iphone.html">Download on iPhone</a></li>
+            <li><a href="/download-threads-video-android.html">Download on Android</a></li>
+            <li><a href="/threads-video-not-downloading.html">Download not working?</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -426,8 +547,10 @@
           </ul>
         </div>
         <div class="footer-col">
-          <h4>More Tools</h4>
+          <h4>More</h4>
           <ul>
+            <li><a href="/hi/" hreflang="hi" lang="hi">हिन्दी</a></li>
+            <li><a href="/id/" hreflang="id" lang="id">Bahasa Indonesia</a></li>
             <li><a href="https://pingrab.click/" target="_blank" rel="noopener noreferrer">Pinterest Downloader</a></li>
           </ul>
         </div>
@@ -439,6 +562,6 @@
     </div>
   </footer>
 
-  <script src="/js/app.js?v=3" defer></script>
+  <script src="/js/app.js?v=4" defer></script>
 </body>
 </html>

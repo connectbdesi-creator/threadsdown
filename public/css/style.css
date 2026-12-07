@@ -1048,3 +1048,12 @@ main { padding-top: 12px; }
   * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
   html { scroll-behavior: auto; }
 }
+
+/* Tables inside guide pages */
+.prose table { width: 100%; border-collapse: collapse; margin: 0 0 18px; font-size: 14px; display: block; overflow-x: auto; }
+.prose th, .prose td { border: 1px solid rgba(0,0,0,0.1); padding: 8px 10px; text-align: left; vertical-align: top; }
+.prose th { background: rgba(0,0,0,0.04); font-weight: 600; }
+
+/* .prose padding was overriding .container's side padding, so text touched
+   the screen edge on phones. Keep the container gutters. */
+.container.prose { padding-left: 20px; padding-right: 20px; }
