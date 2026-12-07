@@ -8,7 +8,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
 
-  <title>Threads Video & Image Downloader — Save Any Threads Post | Threads Download</title>
+  <title>Threads Video Downloader — Download Threads Videos &amp; Photos in HD | Threads Download</title>
   <meta name="description" content="Download videos, photos, and carousels from any Threads post. Free Threads downloader — no signup, no app. Works on iPhone, Android, and desktop.">
     <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#fafafa">
@@ -16,9 +16,15 @@
   <link rel="alternate" hreflang="en" href="https://threadsdownloads.com/">
   <link rel="alternate" hreflang="hi" href="https://threadsdownloads.com/hi/">
   <link rel="alternate" hreflang="id" href="https://threadsdownloads.com/id/">
+  <link rel="alternate" hreflang="es" href="https://threadsdownloads.com/es/">
+  <link rel="alternate" hreflang="pt" href="https://threadsdownloads.com/pt/">
+  <link rel="alternate" hreflang="vi" href="https://threadsdownloads.com/vi/">
+  <link rel="alternate" hreflang="ja" href="https://threadsdownloads.com/ja/">
+  <link rel="alternate" hreflang="ko" href="https://threadsdownloads.com/ko/">
+  <link rel="alternate" hreflang="zh-TW" href="https://threadsdownloads.com/zh-tw/">
   <link rel="alternate" hreflang="x-default" href="https://threadsdownloads.com/">
 
-  <meta property="og:title" content="Threads Video & Image Downloader — Threads Download">
+  <meta property="og:title" content="Threads Video Downloader — Threads Download">
   <meta property="og:description" content="Save any Threads video, image, or carousel to your device. Free, instant, no account needed.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://threadsdownloads.com/">
@@ -30,7 +36,7 @@
   <meta property="og:locale" content="en_US">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Threads Video & Image Downloader — Threads Download">
+  <meta name="twitter:title" content="Threads Video Downloader — Threads Download">
   <meta name="twitter:description" content="Download any Threads video, image, or carousel. Free.">
   <meta name="twitter:image" content="https://threadsdownloads.com/og-image.png">
   <meta name="twitter:image:alt" content="Threads Download — free Threads video and image downloader.">
@@ -44,7 +50,7 @@
   <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
   <link rel="dns-prefetch" href="https://www.google-analytics.com">
 
-  <link rel="stylesheet" href="/css/style.css?v=6">
+  <link rel="stylesheet" href="/css/style.css?v=8">
 
   <!-- Google Analytics (gtag.js) — deferred to first interaction / idle to cut main-thread blocking -->
   <script>
@@ -101,7 +107,7 @@
     "url": "https://threadsdownloads.com/",
     "logo": "https://threadsdownloads.com/icon-512.png",
     "description": "Free, fast Threads downloader for saving public Threads videos, images, and carousels — no signup, no watermark.",
-    "contactPoint": { "@type": "ContactPoint", "contactType": "customer support", "url": "https://threadsdownloads.com/contact.html" }
+    "contactPoint": { "@type": "ContactPoint", "contactType": "customer support", "url": "https://threadsdownloads.com/contact" }
   }
   </script>
 
@@ -152,6 +158,30 @@
     },
     {
       "@type": "Question",
+      "name": "Where are Threads videos saved after downloading?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On Android, in the Download folder (also visible in Google Photos under Library > Download). On iPhone, in Files > Downloads until you save them to Photos. On a computer, in your browser's downloads folder."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What quality are downloaded Threads videos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You get the highest-resolution MP4 that Threads stores for the post, without re-encoding. The resolution depends on what the creator uploaded. Threads Download cannot make a video sharper than the original."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a faster way to download on a computer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Drag the Threads Download bookmarklet to your bookmarks bar once. Then, on any Threads post, click it and the post opens here ready to download."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "Why is my Threads video not downloading?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -197,7 +227,35 @@
         "@type": "Answer",
         "text": "To stop abuse, each IP address can fetch 15 posts per minute and download 10 files per 10 minutes. Normal personal use never hits these limits."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I download GIFs from Threads?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not yet. GIFs added through the Threads GIF picker are not supported. Videos, photos and carousels are."
+      }
     }
+  ]
+}
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Threads Download",
+  "url": "https://threadsdownloads.com/",
+  "inLanguage": [
+    "en",
+    "hi",
+    "id",
+    "es",
+    "pt",
+    "vi",
+    "ja",
+    "ko",
+    "zh-TW"
   ]
 }
   </script>
@@ -217,8 +275,8 @@
 
       <ul class="nav-links">
         <li><a href="/" class="active">Home</a></li>
-        <li><a href="/about.html">About</a></li>
-        <li><a href="/contact.html">Contact</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/contact">Contact</a></li>
         <li><a href="/#faq">FAQ</a></li>
         <li><a href="https://pingrab.click/" target="_blank" rel="noopener noreferrer">Pinterest</a></li>
       </ul>
@@ -226,11 +284,11 @@
 
       <div class="nav-drawer">
         <a href="/">Home</a>
-        <a href="/about.html">About</a>
-        <a href="/contact.html">Contact</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
         <a href="/#faq">FAQ</a>
         <a href="https://pingrab.click/" target="_blank" rel="noopener noreferrer">Pinterest Downloader</a>
-        <a href="/dmca.html">DMCA</a>
+        <a href="/dmca">DMCA</a>
         <a href="/#downloader" class="drawer-cta">Download Now</a>
       </div>
     </div>
@@ -246,8 +304,8 @@
           Free • No signup • No watermark
         </span>
 
-        <h1>Download <span class="gradient">Threads</span> videos<br>&amp; images in seconds</h1>
-        <p class="subhead">Paste any public Threads post URL and save the video, photo, or full carousel. No watermark, no app, no account.</p>
+        <h1><span class="gradient">Threads</span> Video Downloader</h1>
+        <p class="subhead">Download Threads videos, photos and carousels in the original quality. Paste any public post link. No watermark, no app, no account.</p>
 
         <form id="downloadForm" class="input-card" autocomplete="off" novalidate>
           <div class="input-group">
@@ -394,6 +452,33 @@
 
     <div class="container"><div id="ad-slot-2" class="ad-slot" aria-label="Advertisement"></div></div>
 
+    <!-- ───────────────────── What / devices / quality ───────────────────── -->
+    <section class="section section-tight" id="what">
+      <div class="container container-prose prose">
+        <h2>What you can download from Threads</h2>
+        <ul>
+          <li><strong>Videos</strong> as MP4, with sound, at the highest resolution Threads stores.</li>
+          <li><strong>Photos</strong> as full-size JPG images. See the <a href="/threads-photo-downloader">Threads photo downloader</a>.</li>
+          <li><strong>Carousels</strong> mixing photos and videos, one by one or as a single ZIP (up to 20 items). See the <a href="/threads-carousel-downloader">Threads carousel downloader</a>.</li>
+          <li><strong>Replies and quoted posts</strong>: open the reply on its own and copy its link.</li>
+        </ul>
+        <p>Not supported: private accounts, posts that need a login, GIFs from the GIF picker, and profile pictures.</p>
+
+        <h2>Download Threads videos on any device</h2>
+        <ul>
+          <li><strong>iPhone and iPad:</strong> use Safari, then save the file from Files to Photos. <a href="/download-threads-video-iphone">Step-by-step iPhone guide</a>.</li>
+          <li><strong>Android:</strong> use Chrome or any browser. The video lands in your Download folder and gallery. <a href="/download-threads-video-android">Step-by-step Android guide</a>.</li>
+          <li><strong>Windows, Mac and Linux:</strong> any modern browser. For one-click saving, use the bookmarklet below.</li>
+        </ul>
+
+        <h2>Video quality and format</h2>
+        <p>Threads stores each video as an MP4 file in a few sizes. Threads Download picks the largest one and passes it to you untouched: no re-encoding, no compression, no watermark. The final resolution depends on what the creator uploaded, so a video filmed in low resolution stays that way.</p>
+
+        <h2 id="bookmarklet">One-click downloads with the bookmarklet</h2>
+        <p>On a computer, drag this button to your bookmarks bar: <a class="bookmarklet" href="javascript:location.href='https://threadsdownloads.com/?url='+encodeURIComponent(location.href)" title="Drag me to your bookmarks bar">Save Threads post</a>. Then open any Threads post and click the bookmark. The post opens here and loads automatically, so you skip copying and pasting.</p>
+      </div>
+    </section>
+
     <!-- ───────────────────── Helpful copy (SEO) ───────────────────── -->
     <section class="section section-tight">
       <div class="container container-prose prose">
@@ -417,7 +502,7 @@
         <p>
           Yes. We don't ask you to log in, and we don't store your downloads on our servers. Files come
           directly from Meta's CDN — our server only acts as a stream proxy to bypass cross-origin restrictions
-          your browser would otherwise enforce. See our <a href="/privacy.html">Privacy Policy</a> for details.
+          your browser would otherwise enforce. See our <a href="/privacy">Privacy Policy</a> for details.
         </p>
       </div>
     </section>
@@ -427,13 +512,13 @@
       <div class="container container-prose prose">
         <h2>Threads download guides</h2>
         <ul>
-          <li><a href="/threads-photo-downloader.html">Threads photo downloader</a>: save full-size images from any public post.</li>
-          <li><a href="/threads-carousel-downloader.html">Threads carousel downloader</a>: every photo and video in a multi-item post, as one ZIP.</li>
-          <li><a href="/download-threads-video-iphone.html">How to download Threads videos on iPhone</a>: Safari steps and saving to Photos.</li>
-          <li><a href="/download-threads-video-android.html">How to download Threads videos on Android</a>: Chrome steps and finding the file.</li>
-          <li><a href="/threads-video-not-downloading.html">Threads video not downloading?</a> Fixes for every common error.</li>
+          <li><a href="/threads-photo-downloader">Threads photo downloader</a>: save full-size images from any public post.</li>
+          <li><a href="/threads-carousel-downloader">Threads carousel downloader</a>: every photo and video in a multi-item post, as one ZIP.</li>
+          <li><a href="/download-threads-video-iphone">How to download Threads videos on iPhone</a>: Safari steps and saving to Photos.</li>
+          <li><a href="/download-threads-video-android">How to download Threads videos on Android</a>: Chrome steps and finding the file.</li>
+          <li><a href="/threads-video-not-downloading">Threads video not downloading?</a> Fixes for every common error.</li>
         </ul>
-        <p>Also available in <a href="/hi/" hreflang="hi" lang="hi">हिन्दी</a> and <a href="/id/" hreflang="id" lang="id">Bahasa Indonesia</a>.</p>
+        <p>Also available in: <a href="/hi/" hreflang="hi" lang="hi">हिन्दी</a>, <a href="/id/" hreflang="id" lang="id">Bahasa Indonesia</a>, <a href="/es/" hreflang="es" lang="es">Español</a>, <a href="/pt/" hreflang="pt" lang="pt">Português</a>, <a href="/vi/" hreflang="vi" lang="vi">Tiếng Việt</a>, <a href="/ja/" hreflang="ja" lang="ja">日本語</a>, <a href="/ko/" hreflang="ko" lang="ko">한국어</a>, <a href="/zh-tw/" hreflang="zh-TW" lang="zh-TW">繁體中文</a>.</p>
       </div>
     </section>
 
@@ -468,6 +553,18 @@
             <p>Download the video in Safari, tap the download arrow in the address bar, open the file, then tap Share and choose Save Video. It then appears in the Photos app.</p>
           </details>
           <details>
+            <summary>Where are Threads videos saved after downloading?</summary>
+            <p>On Android, in the Download folder (also visible in Google Photos under Library &gt; Download). On iPhone, in Files &gt; Downloads until you save them to Photos. On a computer, in your browser&#x27;s downloads folder.</p>
+          </details>
+          <details>
+            <summary>What quality are downloaded Threads videos?</summary>
+            <p>You get the highest-resolution MP4 that Threads stores for the post, without re-encoding. The resolution depends on what the creator uploaded. Threads Download cannot make a video sharper than the original.</p>
+          </details>
+          <details>
+            <summary>Is there a faster way to download on a computer?</summary>
+            <p>Yes. Drag the Threads Download bookmarklet to your bookmarks bar once. Then, on any Threads post, click it and the post opens here ready to download.</p>
+          </details>
+          <details>
             <summary>Why is my Threads video not downloading?</summary>
             <p>The most common reasons are a private or deleted post, a profile link instead of a post link, or a preview left open too long so the media link expired. Click Get Media again, or see the troubleshooting guide.</p>
           </details>
@@ -490,6 +587,10 @@
           <details>
             <summary>Is there a download limit?</summary>
             <p>To stop abuse, each IP address can fetch 15 posts per minute and download 10 files per 10 minutes. Normal personal use never hits these limits.</p>
+          </details>
+          <details>
+            <summary>Can I download GIFs from Threads?</summary>
+            <p>Not yet. GIFs added through the Threads GIF picker are not supported. Videos, photos and carousels are.</p>
           </details>
         </div>
       </div>
@@ -523,35 +624,40 @@
           <h4>Guides</h4>
           <ul>
             <li><a href="/">Threads video downloader</a></li>
-            <li><a href="/threads-photo-downloader.html">Threads photo downloader</a></li>
-            <li><a href="/threads-carousel-downloader.html">Threads carousel downloader</a></li>
-            <li><a href="/download-threads-video-iphone.html">Download on iPhone</a></li>
-            <li><a href="/download-threads-video-android.html">Download on Android</a></li>
-            <li><a href="/threads-video-not-downloading.html">Download not working?</a></li>
+            <li><a href="/threads-photo-downloader">Threads photo downloader</a></li>
+            <li><a href="/threads-carousel-downloader">Threads carousel downloader</a></li>
+            <li><a href="/download-threads-video-iphone">Download on iPhone</a></li>
+            <li><a href="/download-threads-video-android">Download on Android</a></li>
+            <li><a href="/threads-video-not-downloading">Download not working?</a></li>
           </ul>
         </div>
         <div class="footer-col">
           <h4>Company</h4>
           <ul>
-            <li><a href="/about.html">About us</a></li>
-            <li><a href="/contact.html">Contact</a></li>
+            <li><a href="/about">About us</a></li>
+            <li><a href="/contact">Contact</a></li>
           </ul>
         </div>
         <div class="footer-col">
           <h4>Legal</h4>
           <ul>
-            <li><a href="/privacy.html">Privacy Policy</a></li>
-            <li><a href="/terms.html">Terms of Use</a></li>
-            <li><a href="/disclaimer.html">Disclaimer</a></li>
-            <li><a href="/dmca.html">DMCA</a></li>
+            <li><a href="/privacy">Privacy Policy</a></li>
+            <li><a href="/terms">Terms of Use</a></li>
+            <li><a href="/disclaimer">Disclaimer</a></li>
+            <li><a href="/dmca">DMCA</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h4>More</h4>
+          <h4>Languages</h4>
           <ul>
             <li><a href="/hi/" hreflang="hi" lang="hi">हिन्दी</a></li>
             <li><a href="/id/" hreflang="id" lang="id">Bahasa Indonesia</a></li>
-            <li><a href="https://pingrab.click/" target="_blank" rel="noopener noreferrer">Pinterest Downloader</a></li>
+            <li><a href="/es/" hreflang="es" lang="es">Español</a></li>
+            <li><a href="/pt/" hreflang="pt" lang="pt">Português</a></li>
+            <li><a href="/vi/" hreflang="vi" lang="vi">Tiếng Việt</a></li>
+            <li><a href="/ja/" hreflang="ja" lang="ja">日本語</a></li>
+            <li><a href="/ko/" hreflang="ko" lang="ko">한국어</a></li>
+            <li><a href="/zh-tw/" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li>
           </ul>
         </div>
       </div>
@@ -562,6 +668,6 @@
     </div>
   </footer>
 
-  <script src="/js/app.js?v=4" defer></script>
+  <script src="/js/app.js?v=5" defer></script>
 </body>
 </html>

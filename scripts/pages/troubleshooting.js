@@ -1,7 +1,7 @@
 'use strict';
 
 module.exports = {
-  path: '/threads-video-not-downloading.html',
+  path: '/threads-video-not-downloading',
   lang: 'en',
   title: 'Threads Video Not Downloading? Every Error and How to Fix It | Threads Download',
   ogTitle: 'Threads Video Not Downloading? How to Fix It',
@@ -31,20 +31,20 @@ module.exports = {
     <tr><td>The media link has expired.</td><td>The preview was open too long before you clicked download.</td><td>Click Get Media again, then download right away.</td></tr>
     <tr><td>Threads is temporarily blocking this request.</td><td>Threads is limiting traffic from our server.</td><td>Wait about 30 seconds and try again.</td></tr>
     <tr><td>Too many requests.</td><td>You reached 15 lookups per minute or 10 downloads per 10 minutes.</td><td>Wait a few minutes.</td></tr>
-    <tr><td>Could not extract media from this post.</td><td>Threads changed its page format.</td><td>Please <a href="/contact.html">tell us</a> which link failed so we can fix it.</td></tr>
+    <tr><td>Could not extract media from this post.</td><td>Threads changed its page format.</td><td>Please <a href="/contact">tell us</a> which link failed so we can fix it.</td></tr>
   </tbody>
 </table>
 
 <h2>The download starts but the file will not open</h2>
 <ul>
-  <li><strong>iPhone:</strong> the file is in Files &gt; Downloads, not Photos. Open it there and tap Share &gt; Save Video. Full steps: <a href="/download-threads-video-iphone.html">downloading on iPhone</a>.</li>
-  <li><strong>Android:</strong> look in Google Photos &gt; Library &gt; Download, or the Files app. Full steps: <a href="/download-threads-video-android.html">downloading on Android</a>.</li>
+  <li><strong>iPhone:</strong> the file is in Files &gt; Downloads, not Photos. Open it there and tap Share &gt; Save Video. Full steps: <a href="/download-threads-video-iphone">downloading on iPhone</a>.</li>
+  <li><strong>Android:</strong> look in Google Photos &gt; Library &gt; Download, or the Files app. Full steps: <a href="/download-threads-video-android">downloading on Android</a>.</li>
   <li><strong>A ZIP file:</strong> it must be extracted first. Tap it in Files (iPhone) or choose Extract (Android).</li>
   <li><strong>A .txt file inside the ZIP:</strong> that item was too large for the ZIP (20 MB per file, 100 MB total). Download it on its own.</li>
 </ul>
 
 <h2>Still stuck?</h2>
-<p>Send the post link through the <a href="/contact.html">contact page</a>. We read every message, and broken links help us keep the downloader working when Threads changes.</p>
+<p>Send the post link through the <a href="/contact">contact page</a>. We read every message, and broken links help us keep the downloader working when Threads changes.</p>
 `,
   faq: [
     ['Why does Threads Download say a public post is private?', 'Threads sometimes hides posts from logged-out visitors even when the account is public, for example age-restricted posts. Those cannot be downloaded without a login.'],

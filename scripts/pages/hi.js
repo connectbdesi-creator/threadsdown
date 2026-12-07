@@ -1,6 +1,6 @@
 'use strict';
 
-const ALT = [['en', '/'], ['hi', '/hi/'], ['id', '/id/'], ['x-default', '/']];
+const { ALTERNATES: ALT } = require('../languages');
 
 module.exports = {
   path: '/hi/',

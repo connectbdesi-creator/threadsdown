@@ -1,7 +1,7 @@
 'use strict';
 
 module.exports = {
-  path: '/download-threads-video-android.html',
+  path: '/download-threads-video-android',
   lang: 'en',
   title: 'How to Download Threads Videos on Android (No App) | Threads Download',
   ogTitle: 'How to Download Threads Videos on Android',
@@ -31,9 +31,9 @@ module.exports = {
   <li><strong>The download does not start:</strong> you may be in the Threads in-app browser. Tap the three dots and choose <strong>Open in Chrome</strong>, then try again.</li>
   <li><strong>The video is not in my gallery:</strong> some gallery apps only show the Camera folder. Look in Google Photos &gt; Library &gt; Download, or in the Files app.</li>
   <li><strong>Chrome says the download failed:</strong> the media link probably expired. Tap <strong>Get Media</strong> again and download right away.</li>
-  <li>More fixes in the <a href="/threads-video-not-downloading.html">Threads download troubleshooting guide</a>.</li>
+  <li>More fixes in the <a href="/threads-video-not-downloading">Threads download troubleshooting guide</a>.</li>
 </ul>
-<p>On an iPhone instead? See <a href="/download-threads-video-iphone.html">downloading Threads videos on iPhone</a>.</p>
+<p>On an iPhone instead? See <a href="/download-threads-video-iphone">downloading Threads videos on iPhone</a>.</p>
 `,
   faq: [
     ['Do I need an app to download Threads videos on Android?', 'No. Any browser works, including Chrome, Samsung Internet and Firefox.'],

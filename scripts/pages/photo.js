@@ -1,7 +1,7 @@
 'use strict';
 
 module.exports = {
-  path: '/threads-photo-downloader.html',
+  path: '/threads-photo-downloader',
   lang: 'en',
   title: 'Threads Photo Downloader — Save Threads Images in Full Size | Threads Download',
   ogTitle: 'Threads Photo Downloader — Threads Download',
@@ -28,11 +28,11 @@ module.exports = {
 <p>Threads stores several sizes of every image. Threads Download picks the largest one available in the post data and passes it to your browser without compressing or resizing it. The exact size depends on what the creator uploaded: Threads does not keep anything larger than that.</p>
 
 <h2>Posts with several photos</h2>
-<p>When a post has more than one image, it is a carousel. The downloader shows every image as a tile with its own download button, plus one button that bundles them all into a ZIP. See the <a href="/threads-carousel-downloader.html">Threads carousel downloader</a> page for details.</p>
+<p>When a post has more than one image, it is a carousel. The downloader shows every image as a tile with its own download button, plus one button that bundles them all into a ZIP. See the <a href="/threads-carousel-downloader">Threads carousel downloader</a> page for details.</p>
 
 <h2>Where do the photos go?</h2>
 <ul>
-  <li><strong>iPhone:</strong> Safari saves to the Downloads folder in the Files app. Open the image and tap Share, then <strong>Save Image</strong>, to put it in Photos. Step-by-step: <a href="/download-threads-video-iphone.html">downloading from Threads on iPhone</a>.</li>
+  <li><strong>iPhone:</strong> Safari saves to the Downloads folder in the Files app. Open the image and tap Share, then <strong>Save Image</strong>, to put it in Photos. Step-by-step: <a href="/download-threads-video-iphone">downloading from Threads on iPhone</a>.</li>
   <li><strong>Android:</strong> Chrome saves to the Download folder, and the image shows in Google Photos or your gallery within a few seconds.</li>
   <li><strong>Desktop:</strong> your browser's normal downloads folder.</li>
 </ul>
