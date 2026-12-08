@@ -14,7 +14,7 @@
   --fg:           #0a0a0a;
   --fg-2:         #1f1f1f;
   --fg-muted:     #525252;
-  --fg-soft:      #8a8a8a;
+  --fg-soft:      #707070;
 
   /* Lines */
   --border:       rgba(0, 0, 0, 0.08);
@@ -988,13 +988,14 @@ main { padding-top: 12px; }
   font-size: 14px;
   max-width: 320px;
 }
-.footer-col h4 {
+.footer-col h2 {
   margin: 0 0 12px;
   font-size: 13px;
   font-weight: 700;
+  line-height: inherit;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--fg-soft);
+  color: var(--fg-muted);
 }
 .footer-col ul { list-style: none; padding: 0; margin: 0; }
 .footer-col li { margin-bottom: 8px; }
