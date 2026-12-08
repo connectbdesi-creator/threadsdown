@@ -245,7 +245,7 @@ ${page.robots ? '' : `  <link rel="canonical" href="${url}">\n`}${alternates}
   <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
   <link rel="dns-prefetch" href="https://www.google-analytics.com">
 
-  <link rel="stylesheet" href="/css/style.css?v=8">
+  <link rel="stylesheet" href="/css/style.css?v=9">
 
   <!-- Google Analytics (gtag.js) — deferred to first interaction / idle -->
   <script>
@@ -435,20 +435,20 @@ function footer(page) {
           <p>${t.footerTag}</p>
         </div>
         <div class="footer-col">
-          <h4>${t.guides}</h4>
+          <h2>${t.guides}</h2>
           <ul>
 ${guides}
           </ul>
         </div>
         <div class="footer-col">
-          <h4>${t.company}</h4>
+          <h2>${t.company}</h2>
           <ul>
             <li><a href="/about">${t.about}</a></li>
             <li><a href="/contact">${t.contact}</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h4>${t.legal}</h4>
+          <h2>${t.legal}</h2>
           <ul>
             <li><a href="/privacy">Privacy Policy</a></li>
             <li><a href="/terms">Terms of Use</a></li>
@@ -457,7 +457,7 @@ ${guides}
           </ul>
         </div>
         <div class="footer-col">
-          <h4>${t.languages}</h4>
+          <h2>${t.languages}</h2>
           <ul>
 ${langs}
           </ul>
