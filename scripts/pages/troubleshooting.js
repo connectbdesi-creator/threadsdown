@@ -5,7 +5,7 @@ module.exports = {
   lang: 'en',
   title: 'Threads Video Not Downloading? Every Error and How to Fix It | Threads Download',
   ogTitle: 'Threads Video Not Downloading? How to Fix It',
-  description: 'Fix Threads videos and photos that will not download: private posts, expired links, text-only posts, in-app browsers and rate limits. Every error message explained.',
+  description: 'Threads video not downloading? Fixes for private posts, expired links, text-only posts, in-app browsers and rate limits, with every error message explained.',
   breadcrumb: 'Threads video not downloading',
   schemaType: 'Article',
   eyebrow: 'Troubleshooting • Every error explained',
