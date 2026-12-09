@@ -5,7 +5,7 @@ module.exports = {
   lang: 'en',
   title: 'Threads Photo Downloader — Save Threads Images in Full Size | Threads Download',
   ogTitle: 'Threads Photo Downloader — Threads Download',
-  description: 'Download photos from any public Threads post in the original resolution. Free Threads image downloader, no signup, no watermark. Works on iPhone, Android and desktop.',
+  description: 'Free Threads photo and picture downloader. Save images from any public Threads post in full resolution. No signup, no watermark, on iPhone, Android or PC.',
   breadcrumb: 'Threads photo downloader',
   webApp: { name: 'Threads Photo Downloader' },
   eyebrow: 'Free • Full-size images • No watermark',
