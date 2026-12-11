@@ -38,7 +38,8 @@ const UI = {
     footerTag: 'किसी भी पब्लिक Threads पोस्ट के वीडियो, फ़ोटो और कैरोसेल अपने डिवाइस में सेव करने का सबसे तेज़ तरीका।',
     notAffiliated: 'Threads या Meta Platforms, Inc. से कोई संबंध नहीं।', personal: 'केवल निजी इस्तेमाल के लिए।',
     product: 'टूल', company: 'कंपनी', legal: 'कानूनी', guides: 'गाइड', languages: 'भाषाएँ',
-    moreTools: 'और टूल', downloader: 'डाउनलोडर', breadcrumbHome: 'Threads Download'
+    moreTools: 'और टूल', downloader: 'डाउनलोडर', photoTool: 'Threads फ़ोटो डाउनलोडर', carouselTool: 'Threads कैरोसेल डाउनलोडर',
+    breadcrumbHome: 'Threads Download'
   },
   id: {
     home: 'Beranda', about: 'Tentang', contact: 'Kontak', faq: 'FAQ', download: 'Unduh',
@@ -49,7 +50,8 @@ const UI = {
     footerTag: 'Cara tercepat menyimpan video, foto, dan carousel dari postingan Threads publik ke perangkat Anda.',
     notAffiliated: 'Tidak berafiliasi dengan Threads atau Meta Platforms, Inc.', personal: 'Hanya untuk penggunaan pribadi.',
     product: 'Produk', company: 'Perusahaan', legal: 'Legal', guides: 'Panduan', languages: 'Bahasa',
-    moreTools: 'Alat Lain', downloader: 'Pengunduh', breadcrumbHome: 'Threads Download'
+    moreTools: 'Alat Lain', downloader: 'Pengunduh', photoTool: 'Pengunduh foto Threads', carouselTool: 'Pengunduh carousel Threads',
+    breadcrumbHome: 'Threads Download'
   },
   es: {
     home: 'Inicio', about: 'Acerca de', contact: 'Contacto', faq: 'Preguntas', download: 'Descargar',
@@ -60,7 +62,8 @@ const UI = {
     footerTag: 'La forma más rápida de guardar videos, fotos y carruseles de cualquier publicación pública de Threads.',
     notAffiliated: 'Sin relación con Threads ni Meta Platforms, Inc.', personal: 'Solo para uso personal.',
     product: 'Producto', company: 'Empresa', legal: 'Legal', guides: 'Guías', languages: 'Idiomas',
-    moreTools: 'Más herramientas', downloader: 'Descargador', breadcrumbHome: 'Threads Download'
+    moreTools: 'Más herramientas', downloader: 'Descargador', photoTool: 'Descargador de fotos de Threads', carouselTool: 'Descargador de carruseles de Threads',
+    breadcrumbHome: 'Threads Download'
   },
   pt: {
     home: 'Início', about: 'Sobre', contact: 'Contato', faq: 'Perguntas', download: 'Baixar',
@@ -71,7 +74,8 @@ const UI = {
     footerTag: 'O jeito mais rápido de salvar vídeos, fotos e carrosséis de qualquer post público do Threads.',
     notAffiliated: 'Sem vínculo com o Threads ou a Meta Platforms, Inc.', personal: 'Apenas para uso pessoal.',
     product: 'Produto', company: 'Empresa', legal: 'Legal', guides: 'Guias', languages: 'Idiomas',
-    moreTools: 'Mais ferramentas', downloader: 'Downloader', breadcrumbHome: 'Threads Download'
+    moreTools: 'Mais ferramentas', downloader: 'Downloader', photoTool: 'Baixar fotos do Threads', carouselTool: 'Baixar carrossel do Threads',
+    breadcrumbHome: 'Threads Download'
   },
   vi: {
     home: 'Trang chủ', about: 'Giới thiệu', contact: 'Liên hệ', faq: 'Hỏi đáp', download: 'Tải về',
@@ -82,7 +86,8 @@ const UI = {
     footerTag: 'Cách nhanh nhất để lưu video, ảnh và carousel từ bài đăng Threads công khai.',
     notAffiliated: 'Không liên kết với Threads hay Meta Platforms, Inc.', personal: 'Chỉ dành cho mục đích cá nhân.',
     product: 'Sản phẩm', company: 'Công ty', legal: 'Pháp lý', guides: 'Hướng dẫn', languages: 'Ngôn ngữ',
-    moreTools: 'Công cụ khác', downloader: 'Trình tải', breadcrumbHome: 'Threads Download'
+    moreTools: 'Công cụ khác', downloader: 'Trình tải', photoTool: 'Tải ảnh Threads', carouselTool: 'Tải carousel Threads',
+    breadcrumbHome: 'Threads Download'
   },
   ja: {
     home: 'ホーム', about: '運営について', contact: 'お問い合わせ', faq: 'よくある質問', download: 'ダウンロード',
@@ -93,7 +98,8 @@ const UI = {
     footerTag: '公開されているThreads投稿の動画・画像・カルーセルをいちばん速く保存する方法。',
     notAffiliated: 'Threads および Meta Platforms, Inc. とは無関係です。', personal: '個人利用に限ります。',
     product: 'サービス', company: '運営', legal: '規約', guides: 'ガイド', languages: '言語',
-    moreTools: 'その他のツール', downloader: 'ダウンローダー', breadcrumbHome: 'Threads Download'
+    moreTools: 'その他のツール', downloader: 'ダウンローダー', photoTool: 'Threads画像ダウンローダー', carouselTool: 'Threadsカルーセルダウンローダー',
+    breadcrumbHome: 'Threads Download'
   },
   ko: {
     home: '홈', about: '소개', contact: '문의', faq: '자주 묻는 질문', download: '다운로드',
@@ -104,7 +110,8 @@ const UI = {
     footerTag: '공개된 스레드 게시물의 동영상, 사진, 캐러셀을 가장 빠르게 저장하는 방법.',
     notAffiliated: 'Threads 및 Meta Platforms, Inc.와 관련이 없습니다.', personal: '개인적인 용도로만 사용하세요.',
     product: '서비스', company: '회사', legal: '약관', guides: '가이드', languages: '언어',
-    moreTools: '다른 도구', downloader: '다운로더', breadcrumbHome: 'Threads Download'
+    moreTools: '다른 도구', downloader: '다운로더', photoTool: '스레드 사진 다운로더', carouselTool: '스레드 캐러셀 다운로더',
+    breadcrumbHome: 'Threads Download'
   },
   'zh-TW': {
     home: '首頁', about: '關於我們', contact: '聯絡我們', faq: '常見問題', download: '下載',
@@ -115,7 +122,8 @@ const UI = {
     footerTag: '最快速的方式，儲存任何公開 Threads 貼文的影片、圖片與輪播內容。',
     notAffiliated: '與 Threads 及 Meta Platforms, Inc. 無關。', personal: '僅限個人使用。',
     product: '產品', company: '公司', legal: '法律', guides: '教學', languages: '語言',
-    moreTools: '更多工具', downloader: '下載器', breadcrumbHome: 'Threads Download'
+    moreTools: '更多工具', downloader: '下載器', photoTool: 'Threads 圖片下載器', carouselTool: 'Threads 輪播下載器',
+    breadcrumbHome: 'Threads Download'
   }
 
 };
@@ -420,6 +428,24 @@ ${links}
 `;
 }
 
+// Language homepages: in-language links to the photo and carousel tools (Auditor 9 Dec,
+// "threads photo downloader" 3,400/mo global, KD 6). The tool pages are in English; the heading says so.
+function langTools(page) {
+  const t = UI[page.lang];
+  if (page.lang === 'en' || !t.photoTool) return '';
+  return `
+    <section class="section section-tight">
+      <div class="container container-prose prose">
+        <h2>${t.related}</h2>
+        <ul>
+          <li><a href="/threads-photo-downloader">${esc(t.photoTool)}</a></li>
+          <li><a href="/threads-carousel-downloader">${esc(t.carouselTool)}</a></li>
+        </ul>
+      </div>
+    </section>
+`;
+}
+
 function footer(page) {
   const t = UI[page.lang];
   const home = homeFor(page.lang);
@@ -489,7 +515,7 @@ ${page.body.trim().split('\n').map((l) => '        ' + l).join('\n')}
     </section>
 `,
     faqBlock(page),
-    page.lang === 'en' ? related(page) : '',
+    page.lang === 'en' ? related(page) : langTools(page),
     footer(page)
   ].join('\n');
 }
