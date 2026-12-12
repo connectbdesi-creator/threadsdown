@@ -400,12 +400,20 @@ function carouselItemToMedia(item) {
 }
 
 // ── Find the top-level "post" object that matches the requested shortcode ──
-// Threads pages often include the requested post AND surrounding feed items.
-// We score every candidate post-shaped object and pick the one whose code/pk
-// best matches the shortcode, falling back to the first post with media.
-function findTargetPost(roots, shortcode) {
+// Threads pages often include the requested post AND surrounding feed items
+// (other people's posts). Only return a post we can tie to the request:
+//   1. a post whose `code` equals the shortcode, or whose pk contains it;
+//   2. if the page's posts carry no `code` at all (older markup), the best
+//      media post, but never one whose author differs from the URL's username.
+// If posts carry codes and none matches, the requested post is not among the
+// media posts (made-up link, text-only post, deleted post): return no post
+// instead of a stranger's feed item.
+// Returns { post, targetSeen, codesPresent }.
+function findTargetPost(roots, shortcode, username) {
   const seen = new Set();
   const posts = [];
+  const children = new Set(); // carousel items belong to their parent post
+  let targetSeen = false;
 
   function visit(node, depth) {
     if (depth > 80 || node == null || typeof node !== 'object') return;
@@ -417,35 +425,54 @@ function findTargetPost(roots, shortcode) {
       return;
     }
 
+    if (shortcode && node.code === shortcode) targetSeen = true;
+
     const looksLikePost =
       ('video_versions' in node && Array.isArray(node.video_versions)) ||
       ('image_versions2' in node && node.image_versions2 && Array.isArray(node.image_versions2.candidates)) ||
       ('carousel_media' in node && Array.isArray(node.carousel_media));
 
     if (looksLikePost) posts.push(node);
+    if (Array.isArray(node.carousel_media)) {
+      for (const item of node.carousel_media) if (item && typeof item === 'object') children.add(item);
+    }
 
     for (const key of Object.keys(node)) visit(node[key], depth + 1);
   }
 
   for (const root of roots) visit(root, 0);
 
-  if (!posts.length) return null;
+  const codesPresent = posts.some((p) => typeof p.code === 'string' && p.code);
+  const result = { post: null, targetSeen, codesPresent };
+  if (!posts.length) return result;
 
-  // Score by shortcode match first
-  const scored = posts.map((p) => {
-    let score = 0;
-    if (shortcode) {
-      if (typeof p.code === 'string' && p.code === shortcode) score += 100;
-      if (typeof p.pk === 'string' && p.pk.includes(shortcode)) score += 50;
-    }
-    // Prefer posts with carousel or video over plain image to break ties
-    if (Array.isArray(p.carousel_media)) score += 5;
-    if (Array.isArray(p.video_versions) && p.video_versions.length) score += 3;
-    return { post: p, score };
+  if (shortcode) {
+    const exact = posts.find((p) => typeof p.code === 'string' && p.code === shortcode);
+    if (exact) return { ...result, post: exact };
+    const byPk = posts.find((p) => typeof p.pk === 'string' && p.pk.includes(shortcode));
+    if (byPk) return { ...result, post: byPk };
+    if (codesPresent) return result;
+  }
+
+  // No codes on the page: fall back to the best media post by the URL's author.
+  const authorOf = (p) => {
+    const u = p.user || (p.caption && p.caption.user) || null;
+    return u && typeof u.username === 'string' ? u.username.toLowerCase() : null;
+  };
+  const wanted = username ? String(username).toLowerCase() : null;
+  const eligible = posts.filter((p) => {
+    if (children.has(p)) return false;
+    const a = authorOf(p);
+    return !(wanted && a && a !== wanted);
   });
+  if (!eligible.length) return result;
 
-  scored.sort((a, b) => b.score - a.score);
-  return scored[0].post;
+  // Prefer posts with carousel or video over plain image to break ties
+  const score = (p) =>
+    (Array.isArray(p.carousel_media) ? 5 : 0) +
+    (Array.isArray(p.video_versions) && p.video_versions.length ? 3 : 0);
+  eligible.sort((a, b) => score(b) - score(a));
+  return { ...result, post: eligible[0] };
 }
 
 // ── Open Graph / meta tag fallback ─────────────────────────────────────────
@@ -455,6 +482,14 @@ function metaFallback($, shortcode) {
   const ogImage = $('meta[property="og:image"]').attr('content');
   const ogTitle = $('meta[property="og:title"]').attr('content') || '';
   const ogDescription = $('meta[property="og:description"]').attr('content') || '';
+  const ogUrl = $('meta[property="og:url"]').attr('content') ||
+                $('link[rel="canonical"]').attr('href') || '';
+
+  // The page's tags must be about this post, not a profile or feed page.
+  if (shortcode && ogUrl && !ogUrl.includes(shortcode)) return null;
+  // t51.2885-19 is Meta's profile-picture path: text-only posts often show the
+  // author's avatar as og:image, which is not post media.
+  const isAvatar = (u) => typeof u === 'string' && u.includes('/t51.2885-19/');
 
   const author =
     (ogTitle.match(/^@?([A-Za-z0-9_.]+)\s+on\s+Threads/i) || [])[1] || null;
@@ -466,12 +501,12 @@ function metaFallback($, shortcode) {
       postText: ogDescription,
       author,
       shortcode,
-      thumbnail: isValidMetaCdnUrl(ogImage) ? ogImage : null,
+      thumbnail: isValidMetaCdnUrl(ogImage) && !isAvatar(ogImage) ? ogImage : null,
       media: [
         {
           type: 'video',
           url: ogVideo,
-          thumbnail: isValidMetaCdnUrl(ogImage) ? ogImage : null,
+          thumbnail: isValidMetaCdnUrl(ogImage) && !isAvatar(ogImage) ? ogImage : null,
           width: null,
           height: null
         }
@@ -479,7 +514,7 @@ function metaFallback($, shortcode) {
     };
   }
 
-  if (ogImage && isValidMetaCdnUrl(ogImage)) {
+  if (ogImage && isValidMetaCdnUrl(ogImage) && !isAvatar(ogImage)) {
     return {
       success: true,
       type: 'image',
@@ -509,11 +544,13 @@ async function getPostInfo(rawUrl) {
     if (parsed) parsedRoots.push(parsed);
   }
 
-  let post = parsedRoots.length ? findTargetPost(parsedRoots, shortcode) : null;
+  const found = parsedRoots.length
+    ? findTargetPost(parsedRoots, shortcode, username)
+    : { post: null, targetSeen: false, codesPresent: false };
 
   // Build the response from the located post
-  if (post) {
-    const result = postToResult(post, username, shortcode);
+  if (found.post) {
+    const result = postToResult(found.post, username, shortcode);
     if (result && result.media.length > 0) return result;
   }
 
@@ -522,6 +559,25 @@ async function getPostInfo(rawUrl) {
   if (og) {
     if (!og.author && username) og.author = username;
     return og;
+  }
+
+  // The requested post is on the page but has no media keys: text-only.
+  if (found.targetSeen) {
+    throw new ThreadsError(
+      "This post is text-only. Only posts with videos or images can be downloaded.",
+      'NO_MEDIA',
+      400
+    );
+  }
+
+  // Other posts on the page carry codes, but not this one: the link is wrong,
+  // the post was deleted or is private, or it is text-only.
+  if (found.codesPresent) {
+    throw new ThreadsError(
+      "We couldn't find photos or videos for this post. Check the link: the post may be text-only, deleted or private.",
+      'POST_NOT_FOUND',
+      404
+    );
   }
 
   // Determine if it's a text-only post vs an extraction failure.
@@ -653,5 +709,5 @@ module.exports = {
   isValidMetaCdnUrl,
   getPostInfo,
   // exported for testing
-  _internal: { findByKey, extractJsonBlobs, pickBestImageFromCandidates, pickBestVideoFromVersions }
+  _internal: { findTargetPost, metaFallback, findByKey, extractJsonBlobs, pickBestImageFromCandidates, pickBestVideoFromVersions }
 };
