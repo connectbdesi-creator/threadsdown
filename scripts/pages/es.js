@@ -8,7 +8,7 @@ module.exports = {
   alternates: ALTERNATES,
   title: 'Descargar videos de Threads — Descargador de videos y fotos gratis | Threads Download',
   ogTitle: 'Descargador de videos de Threads — Threads Download',
-  description: 'Descarga videos, fotos y carruseles de cualquier publicación pública de Threads gratis. Sin registro, sin app y sin marca de agua. Funciona en iPhone, Android y PC.',
+  description: 'Descarga videos, fotos y carruseles de publicaciones públicas de Threads gratis. Sin registro, sin app y sin marca de agua. Funciona en iPhone, Android y PC.',
   webApp: { name: 'Threads Download' },
   eyebrow: 'Gratis • Sin registro • Sin marca de agua',
   h1: 'Descargador de videos de Threads',

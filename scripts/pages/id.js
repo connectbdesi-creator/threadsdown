@@ -8,7 +8,7 @@ module.exports = {
   alternates: ALT,
   title: 'Download Video Threads — Unduh Video & Foto Threads Gratis | Threads Download',
   ogTitle: 'Download Video Threads — Threads Download',
-  description: 'Unduh video, foto, dan carousel dari postingan Threads publik secara gratis. Tanpa daftar, tanpa aplikasi, tanpa watermark. Bisa di iPhone, Android, dan komputer.',
+  description: 'Unduh video, foto, dan carousel dari postingan Threads publik gratis. Tanpa daftar, tanpa aplikasi, tanpa watermark. Bisa di iPhone, Android, dan komputer.',
   webApp: { name: 'Threads Download' },
   eyebrow: 'Gratis • Tanpa daftar • Tanpa watermark',
   h1: 'Download video dan foto Threads dalam hitungan detik',
