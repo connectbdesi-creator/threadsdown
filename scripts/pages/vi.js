@@ -8,7 +8,7 @@ module.exports = {
   alternates: ALTERNATES,
   title: 'Tải video Threads — Tải video và ảnh Threads miễn phí | Threads Download',
   ogTitle: 'Tải video Threads — Threads Download',
-  description: 'Tải video, ảnh và carousel từ bất kỳ bài đăng Threads công khai nào miễn phí. Không cần đăng ký, không cần ứng dụng, không có watermark. Dùng được trên iPhone, Android và máy tính.',
+  description: 'Tải video, ảnh và carousel từ bất kỳ bài đăng Threads công khai nào miễn phí. Không cần đăng ký, không cần ứng dụng, không có watermark.',
   webApp: { name: 'Threads Download' },
   eyebrow: 'Miễn phí • Không cần đăng ký • Không watermark',
   h1: 'Tải video Threads',
