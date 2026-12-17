@@ -1062,3 +1062,54 @@ main { padding-top: 12px; }
 /* Bookmarklet button */
 .prose a.bookmarklet { display: inline-block; padding: 4px 12px; border-radius: 999px; background: #111; color: #fff; text-decoration: none; font-weight: 600; font-size: 14px; cursor: grab; }
 .section-tight > .container.prose { padding-bottom: 8px; }
+
+/* ── Cookie consent banner (js/consent.js) ───────────────────────────── */
+.consent {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 1000;
+  padding: 12px;
+}
+.consent-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  background: var(--surface);
+  border: 1px solid var(--border-2);
+  border-radius: 16px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.consent-inner p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--fg-2); }
+.consent-inner a { text-decoration: underline; color: inherit; }
+.consent-actions { display: flex; gap: 8px; }
+.consent-btn {
+  flex: 1;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border-2);
+  background: var(--surface);
+  color: var(--fg);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.consent-btn-primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+@media (min-width: 640px) {
+  .consent-inner { flex-direction: row; align-items: center; }
+  .consent-inner p { flex: 1; }
+  .consent-btn { flex: none; }
+}
+.cookie-settings {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}

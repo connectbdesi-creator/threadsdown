@@ -50,12 +50,21 @@
   <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
   <link rel="dns-prefetch" href="https://www.google-analytics.com">
 
-  <link rel="stylesheet" href="/css/style.css?v=9">
+  <link rel="stylesheet" href="/css/style.css?v=10">
 
   <!-- Google Analytics (gtag.js) — deferred to first interaction / idle to cut main-thread blocking -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    // Consent Mode v2: analytics waits for a yes in the EEA, UK and Switzerland (js/consent.js); no ad storage anywhere.
+    gtag('consent', 'default', {
+      analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+      region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],
+      wait_for_update: 500
+    });
+    gtag('consent', 'default', {
+      analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'
+    });
     gtag('js', new Date());
     gtag('config', 'G-TMW93N2TWM');
     (function () {
@@ -664,10 +673,12 @@
       <div class="footer-bottom">
         <p>© 2026 Threads Download. Not affiliated with Threads or Meta Platforms, Inc.</p>
         <p>For personal use only.</p>
+        <p><button type="button" class="cookie-settings" data-cookie-settings>Cookie settings</button></p>
       </div>
     </div>
   </footer>
 
   <script src="/js/app.js?v=5" defer></script>
+  <script src="/js/consent.js?v=1" defer></script>
 </body>
 </html>
