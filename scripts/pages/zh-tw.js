@@ -6,13 +6,13 @@ module.exports = {
   path: '/zh-tw/',
   lang: 'zh-TW',
   alternates: ALTERNATES,
-  title: 'Threads 影片下載 — 免費下載 Threads 影片與圖片 | Threads Download',
+  title: 'Threads 影片下載（脆影片下載）— 免費下載影片與圖片 | Threads Download',
   ogTitle: 'Threads 影片下載 — Threads Download',
-  description: '免費下載任何公開 Threads 貼文的影片、圖片與輪播內容。免註冊、免安裝 App、無浮水印。支援 iPhone、Android 與電腦。',
+  description: '免費下載公開 Threads（脆）貼文的影片、圖片與輪播內容。貼上連結即可線上儲存，免註冊、免安裝 App、無浮水印。支援 iPhone、Android 與電腦。',
   webApp: { name: 'Threads Download' },
   eyebrow: '免費 • 免註冊 • 無浮水印',
   h1: 'Threads 影片下載',
-  subhead: '貼上任何公開 Threads 貼文的連結，即可儲存影片、圖片或整組輪播內容。不需要 App，也不需要帳號。',
+  subhead: '貼上任何公開 Threads（脆）貼文的連結，即可儲存影片、圖片或整組輪播內容。不需要 App，也不需要帳號。',
   body: `
 <h2>如何下載 Threads 影片</h2>
 <ol>
