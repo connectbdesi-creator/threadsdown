@@ -27,6 +27,9 @@ Threads Download only works with **public** posts. Private or age-restricted pos
 - [Download Threads videos on iPhone](https://threadsdownloads.com/download-threads-video-iphone): Safari steps and saving to Photos.
 - [Download Threads videos on Android](https://threadsdownloads.com/download-threads-video-android): Chrome steps and finding the file.
 - [Threads video not downloading](https://threadsdownloads.com/threads-video-not-downloading): Every error message and its fix.
+- [Threads to MP4](https://threadsdownloads.com/threads-to-mp4): Save a Threads video as an MP4 with sound; format and size of a real test file.
+- [Does Threads show who viewed your profile?](https://threadsdownloads.com/does-threads-show-who-viewed-your-profile): No. It counts profile views and never names viewers.
+- [Does Threads notify screenshots?](https://threadsdownloads.com/does-threads-notify-screenshots): No. Not for screenshots, saves or downloads; likes, replies, reposts, quotes, mentions and follows do.
 - Language versions: [हिन्दी](https://threadsdownloads.com/hi/), [Bahasa Indonesia](https://threadsdownloads.com/id/), [Español](https://threadsdownloads.com/es/), [Português](https://threadsdownloads.com/pt/), [Tiếng Việt](https://threadsdownloads.com/vi/), [日本語](https://threadsdownloads.com/ja/), [한국어](https://threadsdownloads.com/ko/), [繁體中文](https://threadsdownloads.com/zh-tw/).
 - One-click bookmarklet: on a computer, drag the "Save Threads post" button from https://threadsdownloads.com/#bookmarklet to the bookmarks bar, then click it on any Threads post.
 - [About](https://threadsdownloads.com/about): What the tool is and who it's for.

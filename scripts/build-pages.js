@@ -136,6 +136,14 @@ const GUIDE_LINKS = [
   ['/threads-video-not-downloading', 'Threads video not downloading?']
 ];
 
+// English how-to pages (24 Dec 2026). Linked from the English pages' related list and the homepage, not from the
+// shared footer, so the language homepages do not change.
+const HOWTO_LINKS = [
+  ['/threads-to-mp4', 'Threads to MP4'],
+  ['/does-threads-show-who-viewed-your-profile', 'Does Threads show who viewed your profile?'],
+  ['/does-threads-notify-screenshots', 'Does Threads notify screenshots?']
+];
+
 const { LANGS } = require('./languages');
 const LANG_LINKS = LANGS.map(([lang, href, label]) => [href, label, lang]);
 const homeFor = (lang) => (LANGS.find(([l]) => l === lang) || [null, '/'])[1];
@@ -420,7 +428,7 @@ ${items}
 
 function related(page) {
   const t = UI[page.lang];
-  const links = GUIDE_LINKS.filter(([href]) => href !== page.path)
+  const links = [...GUIDE_LINKS, ...HOWTO_LINKS].filter(([href]) => href !== page.path)
     .map(([href, label]) => `          <li><a href="${href}">${esc(label)}</a></li>`)
     .join('\n');
   return `
@@ -547,7 +555,7 @@ function writeSitemap(pages) {
   const langPaths = new Set(ALTERNATES.map(([, href]) => href));
   const entries = [];
   // English homepage is hand-written; language homepages and guides are generated.
-  entries.push(['/', '2026-12-07']);
+  entries.push(['/', '2026-12-24']);
   for (const p of pages) {
     if (p.robots) continue; // 404 and other noindex pages
     entries.push([p.path, p.updated || p.published || FIRST_PUBLISHED]);
