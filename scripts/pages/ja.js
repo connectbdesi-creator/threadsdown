@@ -6,13 +6,13 @@ module.exports = {
   path: '/ja/',
   lang: 'ja',
   alternates: ALTERNATES,
-  title: 'Threads動画ダウンロード — Threadsの動画・画像を無料で保存 | Threads Download',
+  title: 'Threads（スレッズ）動画保存・ダウンロード — 画像も無料で保存 | Threads Download',
   ogTitle: 'Threads動画ダウンロード — Threads Download',
-  description: '公開されているThreadsの投稿から動画・画像・カルーセルを無料でダウンロード。登録不要、アプリ不要、透かしなし。iPhone、Android、パソコンで使えます。',
+  description: '公開されているThreads（スレッズ）の投稿から動画・画像・カルーセルを無料で保存・ダウンロード。登録不要、アプリ不要、透かしなし。iPhone、Android、パソコンで使えます。',
   webApp: { name: 'Threads Download' },
   eyebrow: '無料 • 登録不要 • 透かしなし',
   h1: 'Threads動画ダウンロード',
-  subhead: '公開されているThreads投稿のリンクを貼り付けるだけで、動画・画像・カルーセルをまとめて保存できます。アプリもアカウントも不要です。',
+  subhead: '公開されているThreads（スレッズ）投稿のリンクを貼り付けるだけで、動画・画像・カルーセルをまとめて保存できます。アプリもアカウントも不要です。',
   body: `
 <h2>Threadsの動画をダウンロードする方法</h2>
 <ol>
